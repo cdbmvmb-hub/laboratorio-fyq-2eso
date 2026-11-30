@@ -1,0 +1,3072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio FyQ 2.º ESO: Mezclas y Concentraciones</title>
+    <style>
+        /* ==========================================================================
+           VARIABLES Y ESTILOS BASE (DISEÑO EDUCATIVO LIMPIO Y RESPONSIVO)
+           ========================================================================== */
+        :root {
+            --bg-body: #eef2f7;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-light: #e0f2fe;
+            --secondary: #0f172a;
+            --green: #059669;
+            --green-bg: #ecfdf5;
+            --amber: #d97706;
+            --amber-bg: #fffbeb;
+            --purple: #7c3aed;
+            --purple-bg: #f5f3ff;
+            --red: #dc2626;
+            --red-bg: #fef2f2;
+            --border: #cbd5e1;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+            --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.08);
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.55;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        /* ==========================================================================
+           CABECERA Y BARRA DE ALUMNO
+           ========================================================================== */
+        .app-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+            color: #ffffff;
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .app-header h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 3px;
+        }
+
+        .app-header p {
+            font-size: 0.93rem;
+            color: #dbeafe;
+        }
+
+        .header-badge {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #eff6ff;
+        }
+
+        .student-bar {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .student-meta-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chip {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: var(--secondary);
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .chip-score {
+            background: var(--green-bg);
+            border: 1.5px solid #34d399;
+            color: #065f46;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 800;
+        }
+
+        /* ==========================================================================
+           MENÚ SUPERIOR DE PESTAÑAS
+           ========================================================================== */
+        .main-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 780px) {
+            .main-nav {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .nav-tab-btn {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.18s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .nav-tab-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(2, 132, 199, 0.28);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: panelFadeIn 0.22s ease;
+        }
+
+        @keyframes panelFadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           TARJETAS Y BOTONES REUTILIZABLES
+           ========================================================================== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 9px 15px;
+            border-radius: 9px;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.16s ease;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: #ffffff;
+        }
+        .btn-green:hover:not(:disabled) {
+            background: #047857;
+        }
+
+        .btn-amber {
+            background: var(--amber-bg);
+            color: #92400e;
+            border: 1.5px solid #f59e0b;
+        }
+        .btn-amber:hover:not(:disabled) {
+            background: #fef3c7;
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1.5px solid var(--border);
+        }
+        .btn-outline:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+            background: #f8fafc;
+        }
+
+        /* ==========================================================================
+           PESTAÑA 1: SEPARACIÓN DE MEZCLAS
+           ========================================================================== */
+        .guide-box {
+            background: #f8fafc;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .guide-summary {
+            padding: 12px 16px;
+            background: #e2e8f0;
+            font-weight: 800;
+            color: var(--secondary);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .guide-grid {
+            padding: 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+            gap: 10px;
+        }
+
+        .guide-card {
+            background: #ffffff;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 0.86rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .guide-card strong {
+            display: block;
+            color: var(--primary-dark);
+            margin-bottom: 2px;
+        }
+
+        .filter-toolbar {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .pill-btn {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border);
+            background: #f8fafc;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .pill-btn.active {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: #ffffff;
+        }
+
+        .pill-btn.basic-pill {
+            border-color: #f59e0b;
+            background: #fffbeb;
+            color: #92400e;
+        }
+
+        .pill-btn.basic-pill.active {
+            background: #d97706;
+            border-color: #d97706;
+            color: #ffffff;
+        }
+
+        .item-nav-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .item-num-btn {
+            min-width: 44px;
+            height: 38px;
+            padding: 0 10px;
+            border-radius: 9px;
+            border: 2px solid var(--border);
+            background: #ffffff;
+            color: var(--secondary);
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.15s ease;
+        }
+
+        .item-num-btn.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .item-num-btn.solved {
+            background: var(--green);
+            border-color: var(--green);
+            color: #ffffff;
+        }
+
+        .item-num-btn.is-basic::after {
+            content: "◆";
+            position: absolute;
+            top: -6px;
+            right: -3px;
+            font-size: 0.65rem;
+            color: #d97706;
+            background: #ffffff;
+            border-radius: 999px;
+            padding: 0 2px;
+        }
+
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .tag-basic {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .tag-crit {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .question-prompt {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 16px;
+        }
+
+        .triptych {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 740px) {
+            .triptych {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .triptych-card {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .triptych-card.mix-card {
+            border-color: #f43f5e;
+            background: #fff1f2;
+        }
+
+        .svg-box {
+            width: 100%;
+            height: 150px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .triptych-caption {
+            padding: 8px 12px;
+            text-align: center;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .triptych-card.mix-card .triptych-caption {
+            color: #be123c;
+        }
+
+        .props-box-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 700px) {
+            .props-box-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .prop-panel {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-left: 5px solid var(--primary);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .prop-panel.panel-b {
+            border-left-color: var(--purple);
+        }
+
+        .prop-panel h4 {
+            font-size: 0.94rem;
+            color: var(--secondary);
+            margin-bottom: 6px;
+        }
+
+        .prop-panel ul {
+            padding-left: 18px;
+            font-size: 0.88rem;
+        }
+
+        .prop-panel li {
+            margin-bottom: 3px;
+        }
+
+        .answer-panel {
+            background: #f1f5f9;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .field-group {
+            margin-bottom: 14px;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 6px;
+        }
+
+        .edu-select,
+        .edu-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 9px;
+            border: 2px solid #94a3b8;
+            background: #ffffff;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .edu-select:focus,
+        .edu-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .method-choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 8px;
+        }
+
+        .choice-btn {
+            padding: 10px 12px;
+            border-radius: 9px;
+            border: 2px solid #94a3b8;
+            background: #ffffff;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .choice-btn:hover {
+            border-color: var(--primary);
+            background: #f0f9ff;
+        }
+
+        .choice-btn.selected {
+            border-color: var(--primary-dark);
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .extra-box {
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+
+        .feedback-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            display: none;
+            font-size: 0.92rem;
+        }
+
+        .feedback-box.ok {
+            display: block;
+            background: var(--green-bg);
+            border: 2px solid #34d399;
+            color: #064e3b;
+        }
+
+        .feedback-box.err {
+            display: block;
+            background: var(--red-bg);
+            border: 2px solid #f87171;
+            color: #7f1d1d;
+        }
+
+        .feedback-box.warn {
+            display: block;
+            background: var(--amber-bg);
+            border: 2px solid #fbbf24;
+            color: #78350f;
+        }
+
+        .apparatus-box {
+            margin-top: 14px;
+            background: #ffffff;
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            padding: 14px;
+            display: none;
+            grid-template-columns: 240px 1fr;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .apparatus-box.visible {
+            display: grid;
+        }
+
+        @media (max-width: 720px) {
+            .apparatus-box.visible {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .apparatus-svg {
+            width: 100%;
+            height: 175px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes pulseSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes dripAnim {
+            0% { transform: translateY(0px); opacity: 1; }
+            100% { transform: translateY(24px); opacity: 0; }
+        }
+        @keyframes vaporAnim {
+            0% { transform: translateY(0px); opacity: 0.85; }
+            100% { transform: translateY(-20px); opacity: 0; }
+        }
+
+        .anim-pulse { animation: pulseSlow 2s ease-in-out infinite; }
+        .anim-drip { animation: dripAnim 1.3s ease-in infinite; }
+        .anim-vapor { animation: vaporAnim 1.7s ease-out infinite; }
+
+        /* ==========================================================================
+           PESTAÑA 2: CONCENTRACIÓN (% MASA Y % VOLUMEN)
+           ========================================================================== */
+        .submode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 700px) {
+            .submode-tabs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .submode-btn {
+            background: #ffffff;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .submode-btn.active {
+            background: var(--purple-bg);
+            border-color: var(--purple);
+            color: var(--purple);
+        }
+
+        .conc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 18px;
+        }
+
+        @media (max-width: 860px) {
+            .conc-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .type-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .type-switch-btn {
+            padding: 10px;
+            border-radius: 9px;
+            border: 2px solid var(--border);
+            background: #f8fafc;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .type-switch-btn.active-mass {
+            background: #fce7f3;
+            border-color: #db2777;
+            color: #9d174d;
+        }
+
+        .type-switch-btn.active-vol {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #166534;
+        }
+
+        .trap-banner {
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            border-radius: 9px;
+            padding: 10px 12px;
+            font-size: 0.85rem;
+            color: #92400e;
+            margin-bottom: 14px;
+            display: none;
+        }
+
+        .scaffold-4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .scaffold-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scaf-box {
+            border-radius: 12px;
+            padding: 13px;
+            border: 2px solid;
+            font-size: 0.9rem;
+        }
+
+        .scaf-1 { background: #eff6ff; border-color: #60a5fa; }
+        .scaf-2 { background: #fffbeb; border-color: #fbbf24; }
+        .scaf-3 { background: #ecfdf5; border-color: #34d399; }
+        .scaf-4 { background: #fef2f2; border-color: #f87171; }
+
+        .scaf-box h4 {
+            font-size: 0.88rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .scaf-1 h4 { color: #1d4ed8; }
+        .scaf-2 h4 { color: #b45309; }
+        .scaf-3 h4 { color: #047857; }
+        .scaf-4 h4 { color: #b91c1c; }
+
+        .visual-ratio-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px;
+            align-items: center;
+        }
+
+        @media (max-width: 560px) {
+            .visual-ratio-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .grid-100 {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 2px;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 6px auto;
+            background: #cbd5e1;
+            padding: 3px;
+            border-radius: 6px;
+        }
+
+        .cell-100 {
+            background: #ffffff;
+            border-radius: 2px;
+        }
+
+        .cell-100.on {
+            background: #0284c7;
+        }
+
+        .cell-100.half {
+            background: #7dd3fc;
+        }
+
+        .lvl-pill {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .lvl-R { background: #dcfce7; color: #166534; }
+        .lvl-E { background: #dbeafe; color: #1e40af; }
+        .lvl-A { background: #f3e8ff; color: #6b21a8; }
+
+        .guided-fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        /* ==========================================================================
+           PESTAÑA 3: RESULTADOS Y ENTREGA MICROSOFT FORMS
+           ========================================================================== */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .kpi-card {
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .kpi-card.main-grade {
+            background: var(--green-bg);
+            border-color: #10b981;
+        }
+
+        .kpi-title {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .kpi-num {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: var(--secondary);
+            margin: 3px 0;
+        }
+
+        .kpi-card.main-grade .kpi-num {
+            color: #047857;
+        }
+
+        .kpi-note {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .crit-box {
+            background: #f8fafc;
+            border: 1.5px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 9px;
+            padding: 10px 12px;
+        }
+
+        .crit-code {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .crit-val {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .crit-txt {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .forms-panel {
+            background: #eff6ff;
+            border: 2px solid #3b82f6;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .forms-split {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 16px;
+            align-items: start;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 960px) {
+            .forms-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .copy-field-card {
+            background: #ffffff;
+            border: 1.5px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 11px 13px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copy-field-body {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .copy-field-lbl {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #1d4ed8;
+            margin-bottom: 4px;
+        }
+
+        .copy-field-preview {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.85rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 6px 9px;
+            color: #0f172a;
+            word-break: break-word;
+            max-height: 110px;
+            overflow-y: auto;
+        }
+
+        .iframe-wrap {
+            background: #ffffff;
+            border: 2px solid #93c5fd;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .iframe-head {
+            background: #dbeafe;
+            color: #1e3a8a;
+            padding: 8px 14px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .iframe-wrap iframe {
+            width: 100%;
+            height: 620px;
+            border: none;
+            display: block;
+        }
+
+        .detail-table-wrap {
+            overflow-x: auto;
+            margin-top: 12px;
+        }
+
+        table.audit-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        table.audit-table th,
+        table.audit-table td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        table.audit-table th {
+            background: #f1f5f9;
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        /* ==========================================================================
+           MODAL DE ALUMNO Y TOAST
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1500;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 16px;
+            border-top: 6px solid var(--primary);
+            max-width: 490px;
+            width: 100%;
+            padding: 22px;
+            box-shadow: 0 22px 40px rgba(0, 0, 0, 0.28);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            z-index: 2500;
+            display: none;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        @media print {
+            body { background: #ffffff; padding: 0; }
+            .main-nav, .student-bar button, .forms-panel .btn, .no-print, #tabPanel1, #tabPanel2 {
+                display: none !important;
+            }
+            #tabPanel3 { display: block !important; }
+            .card { box-shadow: none; border: 1px solid #94a3b8; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- CABECERA -->
+    <header class="app-header">
+        <div>
+            <h1>🧪 Laboratorio FyQ 2.º ESO: Mezclas y Concentraciones</h1>
+            <p>Técnicas de separación con propiedades físicas · Cálculo de % en masa y % en volumen · Entrega en Forms</p>
+        </div>
+        <div class="header-badge">Física y Química · 2.º ESO</div>
+    </header>
+
+    <!-- BARRA DE ESTADO DEL ALUMNO -->
+    <div class="student-bar">
+        <div class="student-meta-group">
+            <span class="chip" id="topChipName">👤 Alumno/a: Sin registrar</span>
+            <span class="chip" id="topChipGroup">🏫 Grupo: -</span>
+            <span class="chip" id="topChipRoute">🎯 Ruta completa</span>
+            <span class="chip" id="topChipDate">📅 -</span>
+            <button type="button" class="btn btn-outline" style="padding:5px 11px; font-size:0.82rem;" onclick="openStudentModal()">
+                ✏️ Editar alumno / ruta
+            </button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <span class="chip-score" id="topChipScore">Nota: 0,00 / 10</span>
+            <button type="button" class="btn btn-primary" style="padding:7px 13px; font-size:0.84rem;" onclick="switchTab('tab3')">
+                📤 Ir a Entrega
+            </button>
+        </div>
+    </div>
+
+    <!-- MENÚ PRINCIPAL DE NAVEGACIÓN -->
+    <nav class="main-nav" aria-label="Secciones del laboratorio">
+        <button type="button" class="nav-tab-btn active" id="navBtnTab1" onclick="switchTab('tab1')">
+            🧪 1. Separación de Mezclas
+        </button>
+        <button type="button" class="nav-tab-btn" id="navBtnTab2" onclick="switchTab('tab2')">
+            ⚖️ 2. Concentración (% en Masa / Volumen)
+        </button>
+        <button type="button" class="nav-tab-btn" id="navBtnTab3" onclick="switchTab('tab3')">
+            📊 3. Mis Resultados y Entrega
+        </button>
+    </nav>
+
+    <!-- ======================================================================
+         PESTAÑA 1: SEPARACIÓN DE MEZCLAS (13 CUESTIONES COMPLETAS)
+         ====================================================================== -->
+    <section id="tabPanel1" class="tab-panel active">
+
+        <details class="guide-box">
+            <summary class="guide-summary">
+                <span>📖 Recordatorio rápido: ¿Qué propiedad aprovecha cada técnica de separación?</span>
+                <span>▾</span>
+            </summary>
+            <div class="guide-grid">
+                <div class="guide-card"><strong>Imantación</strong> Atracción magnética (ej. hierro frente a sal).</div>
+                <div class="guide-card"><strong>Tamizado</strong> Distinto tamaño de partícula sólida con un tamiz.</div>
+                <div class="guide-card"><strong>Sublimación</strong> Un sólido pasa directo a gas al calentar suavemente (yodo, naftalina).</div>
+                <div class="guide-card"><strong>Filtración</strong> Separa un sólido insoluble (no disuelto) de un líquido.</div>
+                <div class="guide-card"><strong>Decantación</strong> Separa líquidos inmiscibles de distinta densidad (aceite y agua).</div>
+                <div class="guide-card"><strong>Centrifugación</strong> Acelera la separación por densidad girando rápido (nata de la leche).</div>
+                <div class="guide-card"><strong>Evaporación</strong> Elimina el líquido para recuperar el sólido disuelto.</div>
+                <div class="guide-card"><strong>Destilación</strong> Aprovecha distinta T.ª de ebullición y condensa el vapor.</div>
+                <div class="guide-card"><strong>Liofilización</strong> Congela y sublima el hielo a baja presión sin calor (fármacos, aromas).</div>
+            </div>
+        </details>
+
+        <div class="filter-toolbar">
+            <div class="filter-pills">
+                <button type="button" class="pill-btn active" id="filterAll" onclick="setMixFilter('all')">Todas las cuestiones (13)</button>
+                <button type="button" class="pill-btn basic-pill" id="filterBasica" onclick="setMixFilter('basica')">◆ Ruta básica (1, 2, 4, 6, 8)</button>
+                <button type="button" class="pill-btn" id="filterA" onclick="setMixFilter('A')">Bloque A: Sólidos</button>
+                <button type="button" class="pill-btn" id="filterB" onclick="setMixFilter('B')">Bloque B: Heterogéneas con líquidos</button>
+                <button type="button" class="pill-btn" id="filterC" onclick="setMixFilter('C')">Bloque C: Disoluciones</button>
+                <button type="button" class="pill-btn" id="filterD" onclick="setMixFilter('D')">Bloque D: Reto</button>
+            </div>
+            <div class="chip-score" id="mixScoreBadge">Mezclas: 0 / 13 (0,00 pts)</div>
+        </div>
+
+        <div class="item-nav-row" id="mixNavButtons"></div>
+
+        <div class="card">
+            <div class="meta-row" id="mixMetaTags"></div>
+            <h2 class="question-prompt" id="mixQuestionTitle"></h2>
+
+            <!-- TRÍPTICO ILUSTRADO SVG -->
+            <div class="triptych" id="mixTriptych"></div>
+
+            <!-- PROPIEDADES FÍSICAS DE LAS SUSTANCIAS -->
+            <div class="props-box-grid" id="mixPropsGrid"></div>
+
+            <!-- INTERACCIÓN DEL ALUMNO -->
+            <div class="answer-panel">
+                <div class="field-group">
+                    <label>1. Selecciona la técnica de separación adecuada:</label>
+                    <div class="method-choice-grid" id="mixMethodChoices"></div>
+                </div>
+
+                <div class="extra-box" id="mixExtraQuestions" style="display:none;"></div>
+
+                <div class="field-group">
+                    <label for="mixJustSelect">2. Justificación científica («Elijo esta opción porque...»):</label>
+                    <select id="mixJustSelect" class="edu-select"></select>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                    <button type="button" class="btn btn-primary" onclick="checkMixAnswer()">✓ Comprobar respuesta</button>
+                    <button type="button" class="btn btn-amber" onclick="showMixHint()">💡 Pista</button>
+                    <button type="button" class="btn btn-outline" onclick="stepMixQuestion(1)" style="margin-left:auto;">Siguiente →</button>
+                </div>
+
+                <div class="feedback-box" id="mixFeedback"></div>
+
+                <div class="apparatus-box" id="mixApparatusBox">
+                    <div class="apparatus-svg" id="mixApparatusSvg"></div>
+                    <div id="mixApparatusText"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 2: CONCENTRACIÓN (% EN MASA / VOLUMEN)
+         ====================================================================== -->
+    <section id="tabPanel2" class="tab-panel">
+
+        <div class="submode-tabs">
+            <button type="button" class="submode-btn active" id="subTabFreeBtn" onclick="switchConcMode('free')">
+                🧮 Simulador Libre (Andamio en 4 pasos)
+            </button>
+            <button type="button" class="submode-btn" id="subTabGuidedBtn" onclick="switchConcMode('guided')">
+                📘 Cuaderno Guiado (13 Problemas · Evaluable)
+            </button>
+        </div>
+
+        <!-- SUBMODO A: SIMULADOR LIBRE CON ANDAMIO EN 4 PASOS -->
+        <div id="concFreePanel">
+            <div class="conc-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Parámetros de la Disolución</h2>
+                    </div>
+
+                    <label style="display:block; font-size:0.88rem; font-weight:800; margin-bottom:6px;">Magnitud de concentración:</label>
+                    <div class="type-switch">
+                        <button type="button" class="type-switch-btn active-mass" id="freeTypeMassBtn" onclick="setFreeConcType('mass')">
+                            ⚖️ % en masa (g)
+                        </button>
+                        <button type="button" class="type-switch-btn" id="freeTypeVolBtn" onclick="setFreeConcType('vol')">
+                            🧪 % en volumen (mL)
+                        </button>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="freeCalcType">¿Qué quieres calcular?</label>
+                        <select id="freeCalcType" class="edu-select" onchange="renderFreeCalcInputs()">
+                            <option value="pct_from_total">Calcular % conociendo SOLUTO y DISOLUCIÓN TOTAL</option>
+                            <option value="pct_from_solvent">Calcular % conociendo SOLUTO y DISOLVENTE</option>
+                            <option value="solute_amount">Calcular cantidad de SOLUTO (con % y TOTAL)</option>
+                            <option value="prepare_sol">Preparar disolución (¿cuánto SOLUTO y DISOLVENTE?)</option>
+                            <option value="total_amount">Calcular TOTAL de disolución (conociendo SOLUTO y %)</option>
+                        </select>
+                    </div>
+
+                    <div class="trap-banner" id="freeSolventTrap">
+                        ⚠️ <strong>Atención:</strong> Has elegido <em>disolvente</em>. Recuerda que <strong>Disolución total = Soluto + Disolvente</strong>. Nunca dividas entre el disolvente para hallar el %.
+                    </div>
+
+                    <div id="freeDynamicInputs"></div>
+
+                    <button type="button" class="btn btn-primary" style="width:100%; margin-top:6px;" onclick="runFreeConcentrationCalc()">
+                        ▶ Resolver con el Andamio en 4 Pasos
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Andamio en 4 Pasos y Representación</h2>
+                    </div>
+
+                    <div class="scaffold-4">
+                        <div class="scaf-box scaf-1">
+                            <h4>① Datos</h4>
+                            <div id="freeStep1"></div>
+                        </div>
+                        <div class="scaf-box scaf-2">
+                            <h4>② «Por cada»</h4>
+                            <div id="freeStep2"></div>
+                        </div>
+                        <div class="scaf-box scaf-3">
+                            <h4>③ Cálculo con unidades</h4>
+                            <div id="freeStep3"></div>
+                        </div>
+                        <div class="scaf-box scaf-4">
+                            <h4>④ Compruebo</h4>
+                            <div id="freeStep4"></div>
+                        </div>
+                    </div>
+
+                    <div class="visual-ratio-row">
+                        <div id="freeBeakerSvgWrap" style="text-align:center;"></div>
+                        <div style="text-align:center;">
+                            <div class="grid-100" id="freeGrid100"></div>
+                            <div id="freeGrid100Label" style="font-size:0.82rem; font-weight:800; color:var(--text-muted);">
+                                0 de cada 100 partes
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUBMODO B: CUADERNO GUIADO (13 PROBLEMAS EVALUABLES) -->
+        <div id="concGuidedPanel" style="display:none;">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📘 Cuaderno Guiado de Porcentajes y Disoluciones</h2>
+                    <div class="chip-score" id="concGuidedBadge">Concentración: 0 / 13 (0,00 pts)</div>
+                </div>
+
+                <div class="filter-pills" style="margin-bottom:12px;">
+                    <button type="button" class="pill-btn active" id="lvlFilterAll" onclick="setGuidedLevelFilter('ALL')">Todos (13)</button>
+                    <button type="button" class="pill-btn" id="lvlFilterR" onclick="setGuidedLevelFilter('R')">R · Refuerzo</button>
+                    <button type="button" class="pill-btn" id="lvlFilterE" onclick="setGuidedLevelFilter('E')">E · Estándar</button>
+                    <button type="button" class="pill-btn" id="lvlFilterA" onclick="setGuidedLevelFilter('A')">A · Ampliación</button>
+                </div>
+
+                <div class="item-nav-row" id="guidedNavButtons"></div>
+
+                <div class="answer-panel" id="guidedWorkCard"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 3: MIS RESULTADOS Y ENTREGA EN MICROSOFT FORMS
+         ====================================================================== -->
+    <section id="tabPanel3" class="tab-panel">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">📊 Boletín de Resultados y Entrega</h2>
+                <span class="tag" id="reportDateTag">Fecha: -</span>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card main-grade">
+                    <div class="kpi-title">Nota Global (sobre 10)</div>
+                    <div class="kpi-num" id="kpiFinalGrade">0,00 / 10</div>
+                    <div class="kpi-note" id="kpiRouteNote">Ruta completa</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">1. Separación de Mezclas</div>
+                    <div class="kpi-num" id="kpiMixScore">0,00 / 13</div>
+                    <div class="kpi-note" id="kpiMixProgress">0 / 13 resueltas</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">2. Concentración %</div>
+                    <div class="kpi-num" id="kpiConcScore">0,00 / 13</div>
+                    <div class="kpi-note" id="kpiConcProgress">0 / 13 resueltos</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Código de Verificación</div>
+                    <div class="kpi-num" style="font-size:1.35rem; font-family:monospace;" id="kpiVerifyCode">FYQ-0000</div>
+                    <div class="kpi-note" id="kpiStudentSummary">Sin alumno</div>
+                </div>
+            </div>
+
+            <h3 style="font-size:0.98rem; color:var(--secondary); margin-bottom:8px;">🎯 Desglose por Criterios Curriculares (FyQ 2.º ESO)</h3>
+            <div class="criteria-grid" id="criteriaGrid"></div>
+
+            <div class="forms-panel">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+                    <h3 style="font-size:1.1rem; color:#1e3a8a;">📤 Entrega en Microsoft Forms (4 campos)</h3>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+                        <button type="button" class="btn btn-green" onclick="copyAllAndOpenForms()">
+                            📋 Copiar todo y abrir Forms
+                        </button>
+                        <button type="button" class="btn btn-outline" style="background:#ffffff;" onclick="window.print()">
+                            🖨️ Guardar / Imprimir PDF
+                        </button>
+                    </div>
+                </div>
+
+                <p style="font-size:0.88rem; color:#1e293b; margin-top:8px;">
+                    Copia cada campo con el botón <strong>📋 Copiar</strong> y pégalo en el formulario de Microsoft Forms. Si el formulario incrustado no carga por sesión institucional, usa el botón <em>«Copiar todo y abrir Forms»</em>.
+                </p>
+
+                <div class="forms-split">
+                    <div>
+                        <div class="copy-field-card">
+                            <div class="copy-field-body">
+                                <div class="copy-field-lbl">Campo 1 · Nombre y apellidos</div>
+                                <div class="copy-field-preview" id="formsVal1">-</div>
+                            </div>
+                            <button type="button" class="btn btn-outline no-print" onclick="copyField('formsVal1', 'Nombre y apellidos')">📋 Copiar</button>
+                        </div>
+
+                        <div class="copy-field-card">
+                            <div class="copy-field-body">
+                                <div class="copy-field-lbl">Campo 2 · Grupo</div>
+                                <div class="copy-field-preview" id="formsVal2">-</div>
+                            </div>
+                            <button type="button" class="btn btn-outline no-print" onclick="copyField('formsVal2', 'Grupo')">📋 Copiar</button>
+                        </div>
+
+                        <div class="copy-field-card">
+                            <div class="copy-field-body">
+                                <div class="copy-field-lbl">Campo 3 · Nota Final y Desglose</div>
+                                <div class="copy-field-preview" id="formsVal3">-</div>
+                            </div>
+                            <button type="button" class="btn btn-outline no-print" onclick="copyField('formsVal3', 'Nota Final y Desglose')">📋 Copiar</button>
+                        </div>
+
+                        <div class="copy-field-card">
+                            <div class="copy-field-body">
+                                <div class="copy-field-lbl">Campo 4 · Detalle de respuestas y criterios</div>
+                                <div class="copy-field-preview" id="formsVal4">-</div>
+                            </div>
+                            <button type="button" class="btn btn-outline no-print" onclick="copyField('formsVal4', 'Detalle de respuestas y criterios')">📋 Copiar</button>
+                        </div>
+                    </div>
+
+                    <div class="iframe-wrap no-print">
+                        <div class="iframe-head">
+                            <span>📝 Formulario Microsoft Forms (incrustado)</span>
+                            <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=O26jiJ_XK0qNtkwG0Jc4IaOtgpTfxpNErsQEKJXLc4ZUNjhMWENIRlFMTzMzSTBQQUpKNFNCR0FIUyQlQCNjPTEu" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8; font-weight:800; text-decoration:none;">
+                                Abrir aparte ↗
+                            </a>
+                        </div>
+                        <iframe
+                            id="msFormsIframe"
+                            src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=O26jiJ_XK0qNtkwG0Jc4IaOtgpTfxpNErsQEKJXLc4ZUNjhMWENIRlFMTzMzSTBQQUpKNFNCR0FIUyQlQCNjPTEu&embed=true"
+                            title="Entrega de resultados FyQ 2.º ESO"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="font-size:0.98rem; color:var(--secondary); margin-bottom:6px;">📋 Registro Detallado por Actividad</h3>
+            <div class="detail-table-wrap">
+                <table class="audit-table">
+                    <thead>
+                        <tr>
+                            <th>Bloque / Ítem</th>
+                            <th>Criterio</th>
+                            <th>Estado</th>
+                            <th>Puntuación</th>
+                            <th>Resumen de respuesta</th>
+                        </tr>
+                    </thead>
+                    <tbody id="auditTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="no-print" style="margin-top:16px; display:flex; justify-content:flex-end;">
+                <button type="button" class="btn btn-outline" style="color:#dc2626; border-color:#fca5a5;" onclick="resetAllProgress()">
+                    🗑️ Reiniciar todo y cambiar de alumno
+                </button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- MODAL DE REGISTRO DEL ALUMNO -->
+<div class="modal-overlay" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-box">
+        <h2 id="modalHeading" style="font-size:1.25rem; color:var(--secondary); margin-bottom:6px;">👋 Datos del Alumno/a</h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">
+            Completa tus datos para registrar tu sesión, calcular tu nota según la rúbrica y preparar el envío a Microsoft Forms.
+        </p>
+
+        <div class="field-group">
+            <label for="inputStudentName">Nombre y apellidos:</label>
+            <input type="text" id="inputStudentName" class="edu-input" placeholder="Ej. Sofía Fernández López">
+        </div>
+
+        <div class="field-group">
+            <label for="inputStudentGroup">Grupo:</label>
+            <select id="inputStudentGroup" class="edu-select">
+                <option value="2.º ESO A">2.º ESO A</option>
+                <option value="2.º ESO B">2.º ESO B</option>
+                <option value="2.º ESO C">2.º ESO C</option>
+                <option value="2.º ESO D">2.º ESO D</option>
+                <option value="2.º ESO E">2.º ESO E</option>
+            </select>
+        </div>
+
+        <div class="field-group">
+            <label for="inputStudentRoute">Ruta de trabajo:</label>
+            <select id="inputStudentRoute" class="edu-select">
+                <option value="completa">Ruta completa (13 mezclas + 13 problemas de concentración)</option>
+                <option value="basica">◆ Ruta básica (Mezclas 1, 2, 4, 6, 8 + ejercicios R)</option>
+            </select>
+        </div>
+
+        <div id="modalValidationMsg" style="display:none; color:#dc2626; font-size:0.86rem; font-weight:700; margin-bottom:10px;">
+            ⚠️ Escribe tu nombre y apellidos antes de continuar.
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+            <button type="button" class="btn btn-outline" onclick="closeStudentModal()">Cerrar</button>
+            <button type="button" class="btn btn-primary" onclick="saveStudentFromModal()">Guardar y continuar</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script>
+/* ============================================================================
+   1. DATOS DE LAS 13 CUESTIONES DE SEPARACIÓN DE MEZCLAS
+   ============================================================================ */
+const FORMS_DIRECT_URL = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=O26jiJ_XK0qNtkwG0Jc4IaOtgpTfxpNErsQEKJXLc4ZUNjhMWENIRlFMTzMzSTBQQUpKNFNCR0FIUyQlQCNjPTEu";
+const STORAGE_KEY = "fyq_2eso_completo_v3";
+
+const BASIC_MIX_IDS = [1, 2, 4, 6, 8];
+
+const METHOD_LABELS = {
+    imantacion: "Imantación",
+    tamizado: "Tamizado",
+    sublimacion: "Sublimación",
+    filtracion: "Filtración",
+    decantacion: "Decantación",
+    centrifugacion: "Centrifugación",
+    evaporacion: "Evaporación / Cristalización",
+    destilacion_simple: "Destilación simple",
+    destilacion_fraccionada: "Destilación fraccionada",
+    liofilizacion: "Liofilización",
+    multietapa_bcad: "Secuencia: B (Evaporar agua) → C (Añadir etanol) → A (Filtrar) → D (Evaporar etanol)",
+    multietapa_abcd: "Secuencia: A (Filtrar) → B (Evaporar agua) → C (Añadir etanol) → D (Evaporar etanol)",
+    multietapa_cabd: "Secuencia: C (Añadir etanol) → A (Filtrar) → B (Evaporar agua) → D (Evaporar etanol)"
+};
+
+const JUSTIFICATION_OPTIONS = [
+    { value: "", text: "-- Selecciona una justificación basada en las propiedades --" },
+    { value: "magnetismo", text: "El hierro es atraído por un imán (propiedad magnética) y la sal no." },
+    { value: "sublimacion_sólido", text: "Uno de los sólidos sublima (pasa de sólido a gas) al calentar suavemente y el otro no." },
+    { value: "tamano_grano", text: "Los granos tienen tamaños muy distintos para pasar por un tamiz." },
+    { value: "inmiscibles_densidad", text: "Son líquidos inmiscibles con distinta densidad; el menos denso flota arriba." },
+    { value: "insoluble_filtro", text: "Un sólido es insoluble en agua y queda retenido en el filtro; el otro queda disuelto y pasa." },
+    { value: "centrifuga_densidad", text: "La grasa es menos densa que el agua y girar a gran velocidad acelera su separación." },
+    { value: "destilar_ebullicion", text: "Aprovecha las distintas temperaturas de ebullición y condensa el vapor para recoger el líquido." },
+    { value: "fraccionada_petroleo", text: "El petróleo es una mezcla de hidrocarburos con distintas temperaturas de ebullición." },
+    { value: "liofil_termolabil", text: "Sublima el hielo a baja presión sin calentar, evitando destruir sustancias sensibles al calor." },
+    { value: "liofil_aroma", text: "Elimina el agua sin aplicar calor para no perder los compuestos aromáticos volátiles." },
+    { value: "reto_solubilidad_etanol", text: "Primero se evapora el agua; luego el etanol disuelve el ácido cítrico pero no la sal, permitiendo filtrar y evaporar." }
+];
+
+const MIX_QUESTIONS = [
+    {
+        id: 1, block: "A", blockName: "Bloque A · Mezclas de sólidos", criteria: "1.1 · 2.2",
+        question: "Se ha mezclado hierro en polvo con sal común (cloruro de sodio). ¿Qué método usarías para separarlos?",
+        subA: { name: "Hierro en polvo", kind: "metal", props: ["Metal gris", "Lo atrae un imán", "T. fusión = 1538 °C", "d = 7,87 g/cm³"] },
+        mixLabel: "Hierro + sal", mixKind: "hetero_solid",
+        subB: { name: "Cloruro de sodio (sal)", kind: "salt", props: ["Sólido blanco, se disuelve en agua", "No lo atrae un imán", "T. fusión = 801 °C", "d = 2,16 g/cm³"] },
+        choices: ["evaporacion", "imantacion", "decantacion"],
+        correctMethod: "imantacion",
+        correctJust: "magnetismo",
+        apparatus: "magnet",
+        hint: "Fíjate en qué propiedad posee el hierro pero no la sal común.",
+        explanation: "La imantación separa el hierro gracias a su magnetismo mientras la sal permanece sin ser atraída."
+    },
+    {
+        id: 2, block: "A", blockName: "Bloque A · Mezclas de sólidos", criteria: "1.1 · 2.2",
+        question: "Tienes una mezcla de yodo y sal. ¿Qué método usarías para separarlos?",
+        subA: { name: "Yodo", kind: "iodine", props: ["Sólido negro azulado", "Al calentarlo suavemente sublima (sólido → gas)", "T. fusión = 114 °C"] },
+        mixLabel: "Yodo + sal", mixKind: "hetero_solid",
+        subB: { name: "Cloruro de sodio (sal)", kind: "salt", props: ["Sólido blanco", "T. fusión = 801 °C", "No sublima"] },
+        choices: ["sublimacion", "tamizado", "imantacion"],
+        correctMethod: "sublimacion",
+        correctJust: "sublimacion_sólido",
+        apparatus: "sublimation",
+        hint: "El yodo cambia directamente de sólido a vapor al calentarse suavemente.",
+        explanation: "Al calentar suavemente, el yodo sublima y vuelve a solidificarse en una superficie fría; la sal queda abajo."
+    },
+    {
+        id: 3, block: "A", blockName: "Bloque A · Mezclas de sólidos", criteria: "1.1 · 2.2",
+        question: "Se han mezclado naftalina y arena. Los granos tienen un tamaño parecido. ¿Qué método usarías?",
+        subA: { name: "Naftalina", kind: "naphthalene", props: ["Sólido blanco", "Sublima (por eso huele)", "Insoluble en agua · T. fusión = 80 °C"] },
+        mixLabel: "Naftalina + arena", mixKind: "hetero_solid",
+        subB: { name: "Arena (sílice)", kind: "sand", props: ["Sólido insoluble en agua", "No sublima", "Funde por encima de 1600 °C"] },
+        choices: ["filtracion", "tamizado", "sublimacion"],
+        correctMethod: "sublimacion",
+        correctJust: "sublimacion_sólido",
+        apparatus: "sublimation",
+        hint: "Como los granos tienen tamaño parecido, el tamizado no sirve; busca qué ocurre al calentar suavemente.",
+        explanation: "La naftalina sublima al calentarla suavemente y se separa de la arena, que no sublima."
+    },
+    {
+        id: 4, block: "B", blockName: "Bloque B · Mezclas heterogéneas con líquidos", criteria: "1.1 · 2.2",
+        question: "Se ha derramado aceite en agua. ¿Qué método usarías para separarlos?",
+        subA: { name: "Aceite", kind: "oil", props: ["Líquido amarillo", "Inmiscible con el agua", "d ≈ 0,92 g/cm³"] },
+        mixLabel: "Aceite + agua", mixKind: "two_layers",
+        subB: { name: "Agua", kind: "water", props: ["Líquido incoloro", "d = 1,00 g/cm³", "T. ebullición = 100 °C"] },
+        choices: ["evaporacion", "decantacion", "filtracion"],
+        correctMethod: "decantacion",
+        correctJust: "inmiscibles_densidad",
+        apparatus: "decantation",
+        hint: "Son dos líquidos que no se mezclan y tienen distinta densidad.",
+        explanation: "En un embudo de decantación, el agua (más densa) sale primero por abajo y el aceite queda arriba."
+    },
+    {
+        id: 5, block: "B", blockName: "Bloque B · Mezclas heterogéneas con líquidos", criteria: "1.1 · 2.2",
+        question: "Tienes azufre y sal echados en agua. Quieres sacar el azufre. ¿Qué método usarías?",
+        subA: { name: "Cloruro de sodio (sal)", kind: "salt", props: ["Sólido blanco", "Se disuelve en agua (soluble)"] },
+        mixLabel: "Azufre + sal en agua", mixKind: "solid_in_solution",
+        subB: { name: "Azufre", kind: "sulfur", props: ["Sólido amarillo", "No se disuelve en agua (insoluble)", "T. fusión ≈ 115 °C"] },
+        choices: ["filtracion", "liofilizacion", "sublimacion"],
+        correctMethod: "filtracion",
+        correctJust: "insoluble_filtro",
+        apparatus: "filtration",
+        extraType: "q5_salt",
+        extraPrompt: "¿Cómo recuperarías después la sal que queda disuelta en el agua filtrada?",
+        extraPlaceholder: "Ej. Evaporación o cristalización del agua",
+        extraKeywords: ["evapor", "cristal", "calor", "hervir"],
+        hint: "El azufre no se disuelve, pero la sal sí está disuelta en el agua.",
+        explanation: "La filtración retiene el azufre insoluble en el papel; la sal disuelta pasa y se recupera evaporando el agua."
+    },
+    {
+        id: 6, block: "B", blockName: "Bloque B · Mezclas heterogéneas con líquidos", criteria: "1.1 · 2.2",
+        question: "Tienes azúcar (sacarosa) y arena en agua. Quieres sacar la arena. ¿Qué método usarías?",
+        subA: { name: "Sacarosa (azúcar)", kind: "sugar", props: ["Muy soluble en agua", "Se carameliza a 186 °C"] },
+        mixLabel: "Azúcar + arena en agua", mixKind: "solid_in_solution",
+        subB: { name: "Arena (sílice)", kind: "sand", props: ["No se disuelve en agua (insoluble)", "Sólido en grano"] },
+        choices: ["evaporacion", "imantacion", "filtracion"],
+        correctMethod: "filtracion",
+        correctJust: "insoluble_filtro",
+        apparatus: "filtration",
+        hint: "La arena queda sin disolver mientras el azúcar está disuelto en el agua.",
+        explanation: "Al filtrar, la arena insoluble queda retenida en el papel de filtro y el agua azucarada atraviesa el filtro."
+    },
+    {
+        id: 7, block: "B", blockName: "Bloque B · Mezclas heterogéneas con líquidos", criteria: "1.1 · 2.2",
+        question: "En las centrales lecheras separan la grasa (la nata) de la leche cruda en máquinas que giran muy deprisa. ¿Qué método es?",
+        subA: { name: "Leche cruda", kind: "milk", props: ["Emulsión / mezcla líquida", "Contiene gotitas de grasa dispersas"] },
+        mixLabel: "Grasa separada (centrifugada)", mixKind: "two_layers",
+        subB: { name: "Grasa / Nata", kind: "cream", props: ["No se mezcla con el agua", "Menos densa que la fase acuosa"] },
+        choices: ["destilacion", "evaporacion", "centrifugacion"],
+        correctMethod: "centrifugacion",
+        correctJust: "centrifuga_densidad",
+        apparatus: "centrifugation",
+        hint: "Giran a gran velocidad para acelerar la separación por diferencia de densidad.",
+        explanation: "La centrifugación acelera la separación de la nata (menos densa) respecto a la fase acuosa de la leche."
+    },
+    {
+        id: 8, block: "C", blockName: "Bloque C · Disoluciones (mezclas homogéneas)", criteria: "1.1 · 2.2",
+        question: "Quieres obtener agua sin sal a partir de agua salada. ¿Qué método usarías?",
+        subA: { name: "Agua", kind: "water", props: ["Líquido disolvente", "T. ebullición = 100 °C"] },
+        mixLabel: "Agua con sal disuelta", mixKind: "solution_blue",
+        subB: { name: "Cloruro de sodio (sal)", kind: "salt", props: ["Sólido disuelto en el agua", "T. fusión = 801 °C"] },
+        choices: ["centrifugacion", "destilacion_simple", "filtracion"],
+        correctMethod: "destilacion_simple",
+        correctJust: "destilar_ebullicion",
+        apparatus: "distillation",
+        hint: "La sal está disuelta y quieres recoger el agua (no solo evaporarla al aire).",
+        explanation: "En la destilación, el agua hierve y se condensa en el refrigerante para obtener agua destilada sin sal."
+    },
+    {
+        id: 9, block: "C", blockName: "Bloque C · Disoluciones (mezclas homogéneas)", criteria: "1.1 · 2.2",
+        question: "Un enjuague bucal es una mezcla de etanol (alcohol) y agua. ¿Qué método usarías para separarlos?",
+        subA: { name: "Agua", kind: "water", props: ["T. ebullición = 100 °C", "d = 1,00 g/cm³"] },
+        mixLabel: "Enjuague bucal (disolución)", mixKind: "solution_blue",
+        subB: { name: "Etanol", kind: "ethanol", props: ["Líquido inflamable, miscible con agua", "T. ebullición = 78,5 °C · d = 0,79 g/cm³"] },
+        choices: ["decantacion", "evaporacion", "destilacion_simple"],
+        correctMethod: "destilacion_simple",
+        correctJust: "destilar_ebullicion",
+        apparatus: "distillation",
+        hint: "Agua y etanol son miscibles, pero hierven a distinta temperatura (78,5 °C y 100 °C).",
+        explanation: "La destilación aprovecha que el etanol tiene menor temperatura de ebullición (78,5 °C) que el agua (100 °C)."
+    },
+    {
+        id: 10, block: "C", blockName: "Bloque C · Disoluciones (mezclas homogéneas)", criteria: "1.1 · 2.2",
+        question: "La gasolina se obtiene del petróleo en las refinerías. ¿Qué método se usa?",
+        subA: { name: "Gasolina", kind: "fuel", props: ["Fracción del petróleo", "Hierve entre 40 °C y 200 °C"] },
+        mixLabel: "Torre de fraccionamiento", mixKind: "refinery",
+        subB: { name: "Petróleo", kind: "petroleum", props: ["Líquido oscuro, mezcla de hidrocarburos", "d = 0,78 – 0,97 g/cm³"] },
+        choices: ["destilacion_fraccionada", "decantacion", "tamizado"],
+        correctMethod: "destilacion_fraccionada",
+        correctJust: "fraccionada_petroleo",
+        apparatus: "fractionation",
+        hint: "Se separan múltiples fracciones de hidrocarburos según sus temperaturas de ebullición.",
+        explanation: "La destilación fraccionada separa las distintas fracciones del petróleo según su rango de ebullición."
+    },
+    {
+        id: 11, block: "C", blockName: "Bloque C · Disoluciones (mezclas homogéneas)", criteria: "1.1 · 2.2",
+        question: "Al final de la fabricación, la penicilina está disuelta en agua y se estropea con el calor. ¿Cómo se quita el agua?",
+        subA: { name: "Penicilina", kind: "penicillin", props: ["Antibiótico sensible al calor", "Termolábil (se degrada si se calienta)"] },
+        mixLabel: "Penicilina en agua", mixKind: "solution_blue",
+        subB: { name: "Agua", kind: "water", props: ["T. ebullición = 100 °C", "T. congelación = 0 °C"] },
+        choices: ["evaporacion", "decantacion", "liofilizacion"],
+        correctMethod: "liofilizacion",
+        correctJust: "liofil_termolabil",
+        apparatus: "lyophilization",
+        hint: "No se puede calentar porque se estropea la penicilina.",
+        explanation: "La liofilización congela y sublima el hielo a baja presión sin calor, conservando la penicilina intacta."
+    },
+    {
+        id: 12, block: "C", blockName: "Bloque C · Disoluciones (mezclas homogéneas)", criteria: "1.1 · 2.2",
+        question: "Para fabricar café soluble se quita el agua al café ya preparado. Los aromas se pierden si se calienta. ¿Qué método es el mejor?",
+        subA: { name: "Agua", kind: "water", props: ["T. ebullición = 100 °C", "T. congelación = 0 °C"] },
+        mixLabel: "Café soluble liofilizado", mixKind: "coffee",
+        subB: { name: "Sólidos y aromas del café", kind: "coffee_beans", props: ["Cafeína, azúcares, minerales", "Aromas volátiles sensibles al calor"] },
+        choices: ["evaporacion", "liofilizacion", "decantacion"],
+        correctMethod: "liofilizacion",
+        correctJust: "liofil_aroma",
+        apparatus: "lyophilization",
+        hint: "Si aplicas calor se escapan los aromas volátiles del café.",
+        explanation: "La liofilización elimina el agua sin calor elevado, preservando mejor el aroma y sabor del café."
+    },
+    {
+        id: 13, block: "D", blockName: "Bloque D · Reto (Varias técnicas seguidas)", criteria: "2.2 · 2.3",
+        question: "Tienes sal y ácido cítrico disueltos en agua. Pasos: A) Filtrar · B) Evaporar el agua · C) Añadir etanol y remover · D) Evaporar el etanol. ¿Cuál es el orden correcto?",
+        subA: { name: "Cloruro de sodio (sal)", kind: "salt", props: ["Soluble en agua", "No se disuelve en etanol"] },
+        mixLabel: "Sal + ácido cítrico en agua", mixKind: "solution_blue",
+        subB: { name: "Ácido cítrico", kind: "citric", props: ["Muy soluble en agua", "También soluble en etanol"] },
+        choices: ["multietapa_bcad", "multietapa_abcd", "multietapa_cabd"],
+        correctMethod: "multietapa_bcad",
+        correctJust: "reto_solubilidad_etanol",
+        apparatus: "multistep",
+        extraType: "q13_reto",
+        extraFilterPrompt: "¿Qué queda retenido en el papel de filtro (paso A)?",
+        extraFinalPrompt: "¿Qué queda al final tras evaporar el etanol (paso D)?",
+        extraFilterKeywords: ["sal", "cloruro de sodio", "nacl"],
+        extraFinalKeywords: ["acido citrico", "ácido cítrico", "citrico", "cítrico"],
+        hint: "Primero seca la mezcla evaporando el agua (B), luego usa etanol (C) para disolver solo uno de los sólidos.",
+        explanation: "B evapora el agua; C disuelve el ácido cítrico en etanol sin disolver la sal; A filtra la sal; D evapora el etanol y deja el ácido cítrico."
+    }
+];
+
+/* ============================================================================
+   2. DATOS DE LOS 13 PROBLEMAS DEL CUADERNO GUIADO DE CONCENTRACIÓN
+   ============================================================================ */
+const GUIDED_EXERCISES = [
+    {
+        id: 1, level: "R", title: "1. Black Friday", criteria: "3.2",
+        statement: "Unas zapatillas cuestan 80 € y tienen un 25 % de descuento. a) ¿Cuántos euros te descuentan? b) ¿Cuánto pagas?",
+        fields: [
+            { key: "a", label: "a) Descuento (€)", expected: 20, tol: 0.2 },
+            { key: "b", label: "b) Precio final (€)", expected: 60, tol: 0.2 }
+        ],
+        scaffold: {
+            s1: "Total = 80 € · Descuento = 25 %.",
+            s2: "25 % = 25 € de cada 100 € = 0,25 € por cada €.",
+            s3: "a) 80 × 0,25 = 20 € descontados.\nb) 80 − 20 = 60 € a pagar.",
+            s4: "20 € es menor que 80 € y 20 + 60 = 80 €. ✔"
+        }
+    },
+    {
+        id: 2, level: "R", title: "2. La poción de vida", criteria: "3.2",
+        statement: "En un videojuego tu personaje tiene 200 puntos de vida máxima. Una poción recupera el 15 %. a) ¿Cuántos puntos recupera? b) ¿Cuántas pociones necesitas para recuperar 90 puntos?",
+        fields: [
+            { key: "a", label: "a) Puntos por poción", expected: 30, tol: 0.2 },
+            { key: "b", label: "b) Pociones para 90 pts", expected: 3, tol: 0.1 }
+        ],
+        scaffold: {
+            s1: "Vida máx. = 200 pts · Recuperación = 15 %.",
+            s2: "15 % = 15 pts de cada 100 = 0,15 pts por cada punto.",
+            s3: "a) 200 × 0,15 = 30 puntos.\nb) 90 / 30 = 3 pociones.",
+            s4: "3 × 30 = 90 puntos exactos. ✔"
+        }
+    },
+    {
+        id: 3, level: "E", title: "3. ¿Quién ha traído la etiqueta?", criteria: "3.2",
+        statement: "En una clase de 25 alumnos, 10 han traído la etiqueta de un producto. a) ¿Qué porcentaje la ha traído? b) ¿Qué porcentaje NO la ha traído?",
+        fields: [
+            { key: "a", label: "a) % que sí la ha traído", expected: 40, tol: 0.2 },
+            { key: "b", label: "b) % que NO la ha traído", expected: 60, tol: 0.2 }
+        ],
+        scaffold: {
+            s1: "Parte = 10 alumnos · Total = 25 alumnos.",
+            s2: "Fracción = 10 / 25 = 0,40 → 40 de cada 100.",
+            s3: "a) (10 / 25) × 100 = 40 %.\nb) 100 % − 40 % = 60 % (15 de 25).",
+            s4: "40 % + 60 % = 100 %. ✔"
+        }
+    },
+    {
+        id: 4, level: "R", title: "4. El perfume", criteria: "1.2",
+        statement: "Un perfume tiene un 15 % en volumen de alcohol. ¿Cuántos mL de alcohol hay en un frasco de 80 mL?",
+        fields: [
+            { key: "a", label: "Volumen de alcohol (mL)", expected: 12, tol: 0.2 }
+        ],
+        scaffold: {
+            s1: "Soluto = alcohol · Total = 80 mL · 15 % en volumen.",
+            s2: "15 % v/v = 15 mL de alcohol en cada 100 mL = 0,15 mL/mL.",
+            s3: "V(alcohol) = 80 mL × 0,15 = 12 mL.",
+            s4: "12 mL es menor que 80 mL. ✔"
+        }
+    },
+    {
+        id: 5, level: "R", title: "5. La lata de bebida energética", criteria: "1.2 · 3.2",
+        statement: "Una lata de 500 g tiene un 11 % en masa de azúcar. a) ¿Gramos de azúcar? b) ¿A cuántos terrones de 4 g equivale? c) ¿Cuántas veces supera los 25 g diarios de la OMS?",
+        fields: [
+            { key: "a", label: "a) Azúcar (g)", expected: 55, tol: 0.2 },
+            { key: "b", label: "b) Terrones (4 g c/u)", expected: 13.75, tol: 0.2 },
+            { key: "c", label: "c) Veces los 25 g OMS", expected: 2.2, tol: 0.1 }
+        ],
+        scaffold: {
+            s1: "Masa total = 500 g · 11 % en masa de azúcar.",
+            s2: "11 % m/m = 11 g de azúcar en cada 100 g = 0,11 g/g.",
+            s3: "a) 500 × 0,11 = 55 g.\nb) 55 / 4 = 13,75 terrones.\nc) 55 / 25 = 2,2 veces.",
+            s4: "55 g es el 11 % de 500 g. ✔"
+        }
+    },
+    {
+        id: 6, level: "R", title: "6. El gel hidroalcohólico", criteria: "1.2",
+        statement: "Un gel tiene un 70 % en volumen de alcohol. En un bote de 150 mL: a) ¿Cuántos mL son de alcohol? b) ¿Cuántos mL son de otras sustancias?",
+        fields: [
+            { key: "a", label: "a) Alcohol (mL)", expected: 105, tol: 0.2 },
+            { key: "b", label: "b) Otras sustancias (mL)", expected: 45, tol: 0.2 }
+        ],
+        scaffold: {
+            s1: "Volumen total = 150 mL · 70 % v/v de alcohol.",
+            s2: "70 % v/v = 70 mL de alcohol en cada 100 mL = 0,70 mL/mL.",
+            s3: "a) 150 × 0,70 = 105 mL de alcohol.\nb) 150 − 105 = 45 mL de otras sustancias.",
+            s4: "105 + 45 = 150 mL. ✔"
+        }
+    },
+    {
+        id: 7, level: "E", title: "7. El oro de 18 quilates", criteria: "1.2 · 3.2",
+        statement: "El oro de 18 quilates tiene 18 partes de oro de cada 24 partes. a) ¿Qué % en masa de oro tiene? b) ¿Cuántos g de oro hay en un anillo de 4,0 g? c) ¿Qué % tiene el oro de 24 quilates?",
+        fields: [
+            { key: "a", label: "a) % oro (18 k)", expected: 75, tol: 0.2 },
+            { key: "b", label: "b) Gramos de oro en 4,0 g", expected: 3, tol: 0.1 },
+            { key: "c", label: "c) % oro (24 k)", expected: 100, tol: 0.2 }
+        ],
+        scaffold: {
+            s1: "18 partes de 24 en 18 k · Anillo = 4,0 g.",
+            s2: "18 / 24 = 0,75 → 75 g de oro en cada 100 g.",
+            s3: "a) (18/24) × 100 = 75 %.\nb) 4,0 × 0,75 = 3,0 g de oro.\nc) (24/24) × 100 = 100 %.",
+            s4: "3,0 g es menor que 4,0 g. ✔"
+        }
+    },
+    {
+        id: 8, level: "E", title: "8. La tostada de crema de cacao", criteria: "1.2",
+        statement: "Una crema de cacao tiene un 56 % en masa de azúcar. Untas 15 g: a) ¿Cuántos g de azúcar tomas? b) ¿Qué % representa de los 25 g diarios recomendados por la OMS?",
+        fields: [
+            { key: "a", label: "a) Azúcar tomado (g)", expected: 8.4, tol: 0.15 },
+            { key: "b", label: "b) % respecto a 25 g OMS", expected: 33.6, tol: 0.25 }
+        ],
+        scaffold: {
+            s1: "Porción = 15 g · 56 % m/m de azúcar · Referencia OMS = 25 g.",
+            s2: "56 % m/m = 0,56 g de azúcar por cada g.",
+            s3: "a) 15 × 0,56 = 8,4 g de azúcar.\nb) (8,4 / 25) × 100 = 33,6 %.",
+            s4: "8,4 g es algo más de un tercio de 25 g. ✔"
+        }
+    },
+    {
+        id: 9, level: "E", title: "9. Un vaso de bebida energética", criteria: "1.1",
+        statement: "Sirves un vaso de la bebida energética del ejercicio 5 (11 % en masa de azúcar). a) ¿Qué % de azúcar tiene el vaso? b) Si tomas 200 g en el vaso, ¿cuántos g de azúcar tiene el vaso?",
+        fields: [
+            { key: "a", label: "a) % en masa del vaso", expected: 11, tol: 0.2 },
+            { key: "b", label: "b) Azúcar en 200 g de vaso (g)", expected: 22, tol: 0.2 }
+        ],
+        scaffold: {
+            s1: "La concentración de la disolución no cambia al servir una parte.",
+            s2: "Sigue habiendo 11 g de azúcar por cada 100 g de bebida.",
+            s3: "a) 11 % en masa.\nb) En 200 g: 200 × 0,11 = 22 g de azúcar.",
+            s4: "El porcentaje se conserva; cambia la cantidad según la masa servida. ✔"
+        }
+    },
+    {
+        id: 10, level: "E", title: "10. El batido de proteínas", criteria: "1.2",
+        statement: "Mezclas 30 g de proteína en polvo con 270 g de leche. ¿Qué porcentaje en masa de proteína tiene el batido?",
+        fields: [
+            { key: "a", label: "Porcentaje en masa (%)", expected: 10, tol: 0.2 }
+        ],
+        scaffold: {
+            s1: "Soluto = 30 g · Disolvente = 270 g · Total = 30 + 270 = 300 g.",
+            s2: "30 g en 300 g equivale a 10 g en cada 100 g.",
+            s3: "% masa = (30 / 300) × 100 = 10 %.",
+            s4: "Se divide entre el total (300 g), no entre la leche (270 g). ✔"
+        }
+    },
+    {
+        id: 11, level: "E", title: "11. Soluto y disolvente (Olimpiada)", criteria: "1.2",
+        statement: "Si disolvemos 20 g de soluto en 60 g de disolvente, ¿qué porcentaje en masa tiene la disolución?",
+        fields: [
+            { key: "a", label: "Porcentaje en masa (%)", expected: 25, tol: 0.2 }
+        ],
+        scaffold: {
+            s1: "m(soluto) = 20 g · m(disolvente) = 60 g · m(total) = 20 + 60 = 80 g.",
+            s2: "20 g en 80 g equivale a 25 g en cada 100 g (0,25 g/g).",
+            s3: "% masa = (20 / 80) × 100 = 25 %.",
+            s4: "20 g es la cuarta parte (25 %) de 80 g. ✔"
+        }
+    },
+    {
+        id: 12, level: "E", title: "12. Colonia casera", criteria: "1.2",
+        statement: "Pones 18 mL de esencia y añades alcohol hasta tener 120 mL de colonia total. ¿Qué porcentaje en volumen de esencia tiene?",
+        fields: [
+            { key: "a", label: "Porcentaje en volumen (%)", expected: 15, tol: 0.2 }
+        ],
+        scaffold: {
+            s1: "V(soluto) = 18 mL · V(total) = 120 mL (ya indica el volumen total).",
+            s2: "18 mL en 120 mL equivale a 15 mL en cada 100 mL.",
+            s3: "% volumen = (18 / 120) × 100 = 15 %.",
+            s4: "120 × 0,15 = 18 mL de esencia. ✔"
+        }
+    },
+    {
+        id: 13, level: "A", title: "13. Mezclar dos disoluciones (Reto)", criteria: "1.2 · 3.2",
+        statement: "Mezclas 200 g de agua azucarada al 10 % con 300 g de agua azucarada al 20 %. a) ¿Qué % tiene la mezcla final? b) ¿Cuál es la media simple (15 %) para comparar?",
+        fields: [
+            { key: "a", label: "a) % en masa de la mezcla final", expected: 16, tol: 0.2 },
+            { key: "b", label: "b) Media aritmética simple (%)", expected: 15, tol: 0.2 }
+        ],
+        scaffold: {
+            s1: "Azúcar 1: 200 × 0,10 = 20 g · Azúcar 2: 300 × 0,20 = 60 g · Masa total = 500 g.",
+            s2: "Azúcar total = 20 + 60 = 80 g en 500 g = 16 g en cada 100 g.",
+            s3: "a) (80 / 500) × 100 = 16 %.\nb) Media simple = (10 + 20) / 2 = 15 %.",
+            s4: "Sale 16 % (y no 15 %) porque hay más masa (300 g) de la disolución más concentrada (20 %). ✔"
+        }
+    }
+];
+
+/* ============================================================================
+   3. ESTADO DE LA APLICACIÓN Y PERSISTENCIA EN LOCALSTORAGE
+   ============================================================================ */
+let appState = {
+    student: {
+        name: "",
+        group: "2.º ESO A",
+        route: "completa",
+        date: new Date().toISOString().slice(0, 10)
+    },
+    mix: {},     // { [id]: { method, just, extra1, extra2, hints, attempts, score, solved } }
+    conc: {}     // { [id]: { values: {}, attempts, score, solved } }
+};
+
+let currentMixFilter = "all";
+let currentMixId = 1;
+let selectedMixMethod = "";
+
+let freeConcType = "mass";
+let currentGuidedFilter = "ALL";
+let currentGuidedId = 1;
+
+function loadStateFromStorage() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+                appState.student = Object.assign({}, appState.student, parsed.student || {});
+                appState.mix = parsed.mix || {};
+                appState.conc = parsed.conc || {};
+            }
+        }
+    } catch (err) {
+        console.warn("No se pudo leer localStorage:", err);
+    }
+}
+
+function saveStateToStorage() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    } catch (err) {
+        console.warn("No se pudo guardar en localStorage:", err);
+    }
+}
+
+function showToast(msg) {
+    const el = document.getElementById("toastBox");
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+        el.style.display = "none";
+    }, 2400);
+}
+
+function fmtEs(num, dec = 2) {
+    if (typeof num !== "number" || Number.isNaN(num)) return "0,00";
+    return num.toFixed(dec).replace(".", ",");
+}
+
+/* ============================================================================
+   4. NAVEGACIÓN ENTRE PESTAÑAS Y MODAL DE ALUMNO
+   ============================================================================ */
+function switchTab(tabKey) {
+    const mapping = {
+        tab1: { btn: "navBtnTab1", panel: "tabPanel1" },
+        tab2: { btn: "navBtnTab2", panel: "tabPanel2" },
+        tab3: { btn: "navBtnTab3", panel: "tabPanel3" }
+    };
+
+    Object.keys(mapping).forEach(k => {
+        const btn = document.getElementById(mapping[k].btn);
+        const panel = document.getElementById(mapping[k].panel);
+        const isTarget = k === tabKey;
+        if (btn) btn.classList.toggle("active", isTarget);
+        if (panel) panel.classList.toggle("active", isTarget);
+    });
+
+    if (tabKey === "tab3") {
+        renderReportTab();
+    }
+}
+
+function openStudentModal() {
+    document.getElementById("inputStudentName").value = appState.student.name || "";
+    document.getElementById("inputStudentGroup").value = appState.student.group || "2.º ESO A";
+    document.getElementById("inputStudentRoute").value = appState.student.route || "completa";
+    document.getElementById("modalValidationMsg").style.display = "none";
+    document.getElementById("studentModal").classList.add("open");
+}
+
+function closeStudentModal() {
+    document.getElementById("studentModal").classList.remove("open");
+}
+
+function saveStudentFromModal() {
+    const nameVal = document.getElementById("inputStudentName").value.trim();
+    const groupVal = document.getElementById("inputStudentGroup").value;
+    const routeVal = document.getElementById("inputStudentRoute").value;
+
+    if (!nameVal) {
+        document.getElementById("modalValidationMsg").style.display = "block";
+        return;
+    }
+
+    appState.student.name = nameVal;
+    appState.student.group = groupVal;
+    appState.student.route = routeVal;
+    if (!appState.student.date) {
+        appState.student.date = new Date().toISOString().slice(0, 10);
+    }
+
+    saveStateToStorage();
+    closeStudentModal();
+    refreshGlobalStudentUI();
+
+    if (routeVal === "basica") {
+        setMixFilter("basica");
+    } else {
+        setMixFilter("all");
+    }
+
+    showToast("✅ Datos del alumno guardados");
+}
+
+function refreshGlobalStudentUI() {
+    const nameTxt = appState.student.name ? appState.student.name : "Sin registrar";
+    const routeTxt = appState.student.route === "basica" ? "◆ Ruta básica" : "Ruta completa";
+
+    document.getElementById("topChipName").textContent = `👤 Alumno/a: ${nameTxt}`;
+    document.getElementById("topChipGroup").textContent = `🏫 Grupo: ${appState.student.group}`;
+    document.getElementById("topChipRoute").textContent = `🎯 ${routeTxt}`;
+    document.getElementById("topChipDate").textContent = `📅 ${appState.student.date}`;
+
+    const grades = computeGradesSummary();
+    document.getElementById("topChipScore").textContent = `Nota: ${fmtEs(grades.grade10, 2)} / 10`;
+    document.getElementById("mixScoreBadge").textContent = `Mezclas: ${grades.mixSolved} / 13 (${fmtEs(grades.mixPts, 2)} pts)`;
+    document.getElementById("concGuidedBadge").textContent = `Concentración: ${grades.concSolved} / 13 (${fmtEs(grades.concPts, 2)} pts)`;
+}
+
+/* ============================================================================
+   5. ILUSTRACIONES SVG DE SUSTANCIAS Y APARATOS DE LABORATORIO
+   ============================================================================ */
+function renderSubstanceSvg(kind, isMix) {
+    if (isMix) {
+        if (kind === "two_layers") {
+            return `<svg viewBox="0 0 180 120" width="140" height="100">
+                <rect x="45" y="18" width="90" height="84" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+                <rect x="47" y="20" width="86" height="36" rx="5" fill="#facc15" opacity="0.85"/>
+                <rect x="47" y="56" width="86" height="44" rx="5" fill="#7dd3fc" opacity="0.75"/>
+                <line x1="47" y1="56" x2="133" y2="56" stroke="#0f172a" stroke-width="2"/>
+                <text x="90" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#713f12">Capa superior</text>
+                <text x="90" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#0c4a6e">Capa inferior</text>
+            </svg>`;
+        }
+        if (kind === "solution_blue") {
+            return `<svg viewBox="0 0 180 120" width="140" height="100">
+                <rect x="48" y="20" width="84" height="80" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+                <rect x="50" y="44" width="80" height="54" rx="5" fill="#38bdf8" opacity="0.75"/>
+                <text x="90" y="76" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Fase uniforme</text>
+            </svg>`;
+        }
+        if (kind === "refinery") {
+            return `<svg viewBox="0 0 180 120" width="140" height="100">
+                <rect x="42" y="16" width="26" height="86" rx="5" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                <rect x="82" y="30" width="22" height="72" rx="4" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+                <rect x="116" y="46" width="20" height="56" rx="4" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+                <line x1="25" y1="102" x2="155" y2="102" stroke="#334155" stroke-width="3"/>
+            </svg>`;
+        }
+        if (kind === "coffee") {
+            return `<svg viewBox="0 0 180 120" width="140" height="100">
+                <ellipse cx="90" cy="84" rx="46" ry="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+                <path d="M52,82 Q90,35 128,82 Z" fill="#6f4e37"/>
+                <circle cx="76" cy="70" r="3" fill="#3e2723"/>
+                <circle cx="95" cy="64" r="3.5" fill="#3e2723"/>
+                <circle cx="104" cy="74" r="2.5" fill="#3e2723"/>
+            </svg>`;
+        }
+        // Mezcla sólida heterogénea o sólido en líquido
+        return `<svg viewBox="0 0 180 120" width="140" height="100">
+            <circle cx="90" cy="62" r="42" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+            <circle cx="72" cy="52" r="5" fill="#1e293b"/>
+            <circle cx="98" cy="48" r="4" fill="#eab308"/>
+            <circle cx="85" cy="70" r="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+            <circle cx="106" cy="68" r="4.5" fill="#1e293b"/>
+            <circle cx="75" cy="76" r="4" fill="#eab308"/>
+            <circle cx="92" cy="55" r="3.5" fill="#64748b"/>
+        </svg>`;
+    }
+
+    const palette = {
+        metal: "#475569",
+        salt: "#f8fafc",
+        iodine: "#312e81",
+        naphthalene: "#e2e8f0",
+        sand: "#d6b472",
+        oil: "#eab308",
+        water: "#bae6fd",
+        sulfur: "#facc15",
+        sugar: "#fde68a",
+        milk: "#ffffff",
+        cream: "#fef08a",
+        ethanol: "#a5f3fc",
+        fuel: "#f43f5e",
+        petroleum: "#1e1b18",
+        penicillin: "#c4b5fd",
+        coffee_beans: "#5c4033",
+        citric: "#fef9c3"
+    };
+
+    const fill = palette[kind] || "#cbd5e1";
+    const isLiquid = ["oil", "water", "milk", "ethanol", "fuel", "petroleum"].includes(kind);
+
+    if (isLiquid) {
+        return `<svg viewBox="0 0 180 120" width="140" height="100">
+            <rect x="54" y="16" width="72" height="86" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+            <rect x="56" y="42" width="68" height="58" rx="5" fill="${fill}" stroke="#64748b" stroke-width="1"/>
+        </svg>`;
+    }
+
+    return `<svg viewBox="0 0 180 120" width="140" height="100">
+        <path d="M40,94 Q90,26 140,94 Z" fill="${fill}" stroke="#334155" stroke-width="2.2"/>
+        <circle cx="72" cy="82" r="4" fill="#334155" opacity="0.35"/>
+        <circle cx="94" cy="72" r="5" fill="#334155" opacity="0.35"/>
+        <circle cx="108" cy="85" r="3.5" fill="#334155" opacity="0.35"/>
+    </svg>`;
+}
+
+function renderApparatusSvg(type) {
+    if (type === "magnet") {
+        return `<svg viewBox="0 0 220 150" width="200" height="145">
+            <rect x="35" y="112" width="150" height="22" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+            <circle cx="70" cy="123" r="3" fill="#f8fafc" stroke="#64748b"/>
+            <circle cx="110" cy="120" r="3" fill="#f8fafc" stroke="#64748b"/>
+            <circle cx="145" cy="124" r="3" fill="#f8fafc" stroke="#64748b"/>
+            <g class="anim-pulse">
+                <path d="M78,30 L78,66 A32,32 0 0,0 142,66 L142,30 L124,30 L124,66 A14,14 0 0,1 96,66 L96,30 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+                <rect x="78" y="30" width="18" height="12" fill="#2563eb"/>
+                <rect x="124" y="30" width="18" height="12" fill="#2563eb"/>
+                <circle cx="87" cy="92" r="3.5" fill="#1e293b"/>
+                <circle cx="133" cy="90" r="3.5" fill="#1e293b"/>
+                <circle cx="110" cy="96" r="3.5" fill="#1e293b"/>
+            </g>
+        </svg>`;
+    }
+    if (type === "sublimation") {
+        return `<svg viewBox="0 0 220 150" width="200" height="145">
+            <rect x="55" y="52" width="110" height="68" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+            <rect x="57" y="104" width="106" height="14" fill="#cbd5e1"/>
+            <ellipse cx="110" cy="50" rx="62" ry="10" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+            <path d="M90,95 Q110,65 130,95" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 3" class="anim-vapor"/>
+            <path d="M75,126 Q80,136 75,144" stroke="#ef4444" stroke-width="3" fill="none"/>
+            <path d="M110,126 Q115,136 110,144" stroke="#ef4444" stroke-width="3" fill="none"/>
+            <path d="M145,126 Q150,136 145,144" stroke="#ef4444" stroke-width="3" fill="none"/>
+        </svg>`;
+    }
+    if (type === "decantation") {
+        return `<svg viewBox="0 0 220 150" width="200" height="145">
+            <polygon points="82,22 138,22 115,82 105,82" fill="#f8fafc" stroke="#334155" stroke-width="2.2"/>
+            <polygon points="90,42 130,42 123,58 97,58" fill="#facc15" opacity="0.85"/>
+            <polygon points="97,58 123,58 115,82 105,82" fill="#38bdf8" opacity="0.75"/>
+            <rect x="107" y="82" width="6" height="24" fill="#475569"/>
+            <circle cx="110" cy="116" r="4" fill="#38bdf8" class="anim-drip"/>
+            <rect x="82" y="124" width="56" height="18" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        </svg>`;
+    }
+    if (type === "filtration") {
+        return `<svg viewBox="0 0 220 150" width="200" height="145">
+            <polygon points="75,26 145,26 115,74 105,74" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+            <polygon points="83,38 137,38 115,72 105,72" fill="#fde047" opacity="0.75"/>
+            <rect x="107" y="74" width="6" height="22" fill="#64748b"/>
+            <circle cx="110" cy="103" r="3.5" fill="#38bdf8" class="anim-drip"/>
+            <rect x="76" y="110" width="68" height="30" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        </svg>`;
+    }
+    if (type === "centrifugation") {
+        return `<svg viewBox="0 0 220 150" width="200" height="145">
+            <circle cx="110" cy="75" r="46" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+            <circle cx="110" cy="75" r="12" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+            <rect x="102" y="34" width="16" height="24" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+            <rect x="102" y="92" width="16" height="24" rx="4" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+            <text x="110" y="140" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">Alta velocidad de giro</text>
+        </svg>`;
+    }
+    if (type === "distillation" || type === "fractionation") {
+        return `<svg viewBox="0 0 220 150" width="200" height="145">
+            <circle cx="62" cy="96" r="26" fill="#bae6fd" stroke="#1e293b" stroke-width="2.2"/>
+            <rect x="57" y="42" width="10" height="30" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+            <line x1="67" y1="46" x2="152" y2="86" stroke="#0284c7" stroke-width="7" stroke-linecap="round"/>
+            <rect x="148" y="88" width="28" height="38" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="110" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">Vapor → Condensación</text>
+        </svg>`;
+    }
+    // Liofilización o multietapa
+    return `<svg viewBox="0 0 220 150" width="200" height="145">
+        <rect x="52" y="26" width="116" height="96" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+        <rect x="74" y="54" width="72" height="44" rx="6" fill="#dbeafe" stroke="#0284c7" stroke-width="2"/>
+        <text x="110" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">Proceso controlado</text>
+        <text x="110" y="138" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">Separación por etapas</text>
+    </svg>`;
+}
+
+/* ============================================================================
+   6. LÓGICA PESTAÑA 1: SEPARACIÓN DE MEZCLAS
+   ============================================================================ */
+function initSeparationLab() {
+    const justSelect = document.getElementById("mixJustSelect");
+    justSelect.innerHTML = JUSTIFICATION_OPTIONS.map(opt =>
+        `<option value="${opt.value}">${opt.text}</option>`
+    ).join("");
+
+    setMixFilter(appState.student.route === "basica" ? "basica" : "all");
+}
+
+function setMixFilter(filterKey) {
+    currentMixFilter = filterKey;
+    const filterMap = {
+        all: "filterAll",
+        basica: "filterBasica",
+        A: "filterA",
+        B: "filterB",
+        C: "filterC",
+        D: "filterD"
+    };
+
+    Object.keys(filterMap).forEach(k => {
+        const el = document.getElementById(filterMap[k]);
+        if (el) el.classList.toggle("active", k === filterKey);
+    });
+
+    const visible = getFilteredMixQuestions();
+    if (visible.length > 0 && !visible.some(q => q.id === currentMixId)) {
+        currentMixId = visible[0].id;
+    }
+
+    renderMixNavButtons();
+    renderCurrentMixQuestion();
+}
+
+function getFilteredMixQuestions() {
+    if (currentMixFilter === "basica") {
+        return MIX_QUESTIONS.filter(q => BASIC_MIX_IDS.includes(q.id));
+    }
+    if (["A", "B", "C", "D"].includes(currentMixFilter)) {
+        return MIX_QUESTIONS.filter(q => q.block === currentMixFilter);
+    }
+    return MIX_QUESTIONS;
+}
+
+function renderMixNavButtons() {
+    const nav = document.getElementById("mixNavButtons");
+    const list = getFilteredMixQuestions();
+
+    nav.innerHTML = list.map(q => {
+        const st = appState.mix[q.id];
+        const isSolved = st && st.solved;
+        const isActive = q.id === currentMixId;
+        const isBasic = BASIC_MIX_IDS.includes(q.id);
+        return `<button type="button"
+            class="item-num-btn ${isActive ? "active" : ""} ${isSolved ? "solved" : ""} ${isBasic ? "is-basic" : ""}"
+            onclick="selectMixQuestion(${q.id})">
+            ${q.id}
+        </button>`;
+    }).join("");
+}
+
+function selectMixQuestion(id) {
+    currentMixId = id;
+    renderMixNavButtons();
+    renderCurrentMixQuestion();
+}
+
+function stepMixQuestion(delta) {
+    const list = getFilteredMixQuestions();
+    if (!list.length) return;
+    const idx = list.findIndex(q => q.id === currentMixId);
+    const nextIdx = (idx + delta + list.length) % list.length;
+    selectMixQuestion(list[nextIdx].id);
+}
+
+function renderCurrentMixQuestion() {
+    const q = MIX_QUESTIONS.find(item => item.id === currentMixId) || MIX_QUESTIONS[0];
+    currentMixId = q.id;
+    const saved = appState.mix[q.id] || {};
+    selectedMixMethod = saved.method || "";
+
+    const isBasic = BASIC_MIX_IDS.includes(q.id);
+    document.getElementById("mixMetaTags").innerHTML = `
+        <span class="tag">${q.blockName}</span>
+        <span class="tag tag-crit">Criterio ${q.criteria}</span>
+        ${isBasic ? '<span class="tag tag-basic">◆ Ruta básica</span>' : '<span class="tag">Ruta completa</span>'}
+    `;
+
+    document.getElementById("mixQuestionTitle").textContent = `${q.id}. ${q.question}`;
+
+    document.getElementById("mixTriptych").innerHTML = `
+        <div class="triptych-card">
+            <div class="svg-box">${renderSubstanceSvg(q.subA.kind, false)}</div>
+            <div class="triptych-caption">${q.subA.name}</div>
+        </div>
+        <div class="triptych-card mix-card">
+            <div class="svg-box">${renderSubstanceSvg(q.mixKind, true)}</div>
+            <div class="triptych-caption">${q.mixLabel}</div>
+        </div>
+        <div class="triptych-card">
+            <div class="svg-box">${renderSubstanceSvg(q.subB.kind, false)}</div>
+            <div class="triptych-caption">${q.subB.name}</div>
+        </div>
+    `;
+
+    document.getElementById("mixPropsGrid").innerHTML = `
+        <div class="prop-panel">
+            <h4>${q.subA.name}</h4>
+            <ul>${q.subA.props.map(p => `<li>${p}</li>`).join("")}</ul>
+        </div>
+        <div class="prop-panel panel-b">
+            <h4>${q.subB.name}</h4>
+            <ul>${q.subB.props.map(p => `<li>${p}</li>`).join("")}</ul>
+        </div>
+    `;
+
+    document.getElementById("mixMethodChoices").innerHTML = q.choices.map(code => {
+        const isSel = selectedMixMethod === code;
+        return `<button type="button" class="choice-btn ${isSel ? "selected" : ""}" onclick="pickMixMethod('${code}', this)">
+            ${METHOD_LABELS[code] || code}
+        </button>`;
+    }).join("");
+
+    const extraBox = document.getElementById("mixExtraQuestions");
+    if (q.extraType === "q5_salt") {
+        extraBox.style.display = "block";
+        extraBox.innerHTML = `
+            <label for="mixExtraInput1" style="display:block; font-weight:800; color:#92400e; margin-bottom:5px;">
+                ${q.extraPrompt}
+            </label>
+            <input type="text" id="mixExtraInput1" class="edu-input" value="${saved.extra1 || ""}" placeholder="${q.extraPlaceholder}">
+        `;
+    } else if (q.extraType === "q13_reto") {
+        extraBox.style.display = "block";
+        extraBox.innerHTML = `
+            <div class="field-group" style="margin-bottom:10px;">
+                <label for="mixExtraInput1" style="color:#92400e;">${q.extraFilterPrompt}</label>
+                <input type="text" id="mixExtraInput1" class="edu-input" value="${saved.extra1 || ""}" placeholder="Escribe qué queda en el filtro">
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+                <label for="mixExtraInput2" style="color:#92400e;">${q.extraFinalPrompt}</label>
+                <input type="text" id="mixExtraInput2" class="edu-input" value="${saved.extra2 || ""}" placeholder="Escribe qué queda al final">
+            </div>
+        `;
+    } else {
+        extraBox.style.display = "none";
+        extraBox.innerHTML = "";
+    }
+
+    document.getElementById("mixJustSelect").value = saved.just || "";
+
+    const fb = document.getElementById("mixFeedback");
+    const appBox = document.getElementById("mixApparatusBox");
+    fb.className = "feedback-box";
+    fb.style.display = "none";
+    appBox.classList.remove("visible");
+
+    if (saved.solved) {
+        fb.className = "feedback-box ok";
+        fb.style.display = "block";
+        fb.innerHTML = `<strong>✅ Resuelta (${fmtEs(saved.score, 2)} / 1,00 pt):</strong> ${q.explanation}`;
+        showApparatusDiagram(q);
+    }
+}
+
+function pickMixMethod(code, btnEl) {
+    selectedMixMethod = code;
+    document.querySelectorAll("#mixMethodChoices .choice-btn").forEach(b => b.classList.remove("selected"));
+    if (btnEl) btnEl.classList.add("selected");
+}
+
+function showMixHint() {
+    const q = MIX_QUESTIONS.find(item => item.id === currentMixId);
+    if (!q) return;
+    const prev = appState.mix[q.id] || {};
+    prev.hints = (prev.hints || 0) + 1;
+    appState.mix[q.id] = prev;
+    saveStateToStorage();
+
+    const fb = document.getElementById("mixFeedback");
+    fb.className = "feedback-box warn";
+    fb.style.display = "block";
+    fb.innerHTML = `💡 <strong>Pista:</strong> ${q.hint}`;
+}
+
+function normalizeText(str) {
+    return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+}
+
+function checkMixAnswer() {
+    const q = MIX_QUESTIONS.find(item => item.id === currentMixId);
+    if (!q) return;
+
+    const justVal = document.getElementById("mixJustSelect").value;
+    const fb = document.getElementById("mixFeedback");
+
+    if (!selectedMixMethod || !justVal) {
+        fb.className = "feedback-box warn";
+        fb.style.display = "block";
+        fb.innerHTML = "⚠️ Selecciona tanto la <strong>técnica</strong> como la <strong>justificación</strong> antes de comprobar.";
+        return;
+    }
+
+    const methodOk = selectedMixMethod === q.correctMethod;
+    let justOk = justVal === q.correctJust;
+
+    let extra1Val = "";
+    let extra2Val = "";
+
+    if (q.extraType === "q5_salt") {
+        extra1Val = document.getElementById("mixExtraInput1").value.trim();
+        const norm1 = normalizeText(extra1Val);
+        const extra1Ok = q.extraKeywords.some(k => norm1.includes(normalizeText(k)));
+        if (!extra1Ok) justOk = false;
+    } else if (q.extraType === "q13_reto") {
+        extra1Val = document.getElementById("mixExtraInput1").value.trim();
+        extra2Val = document.getElementById("mixExtraInput2").value.trim();
+        const norm1 = normalizeText(extra1Val);
+        const norm2 = normalizeText(extra2Val);
+        const ok1 = q.extraFilterKeywords.some(k => norm1.includes(normalizeText(k)));
+        const ok2 = q.extraFinalKeywords.some(k => norm2.includes(normalizeText(k)));
+        if (!ok1 || !ok2) justOk = false;
+    }
+
+    const prev = appState.mix[q.id] || { hints: 0, attempts: 0 };
+    prev.attempts = (prev.attempts || 0) + 1;
+    prev.method = selectedMixMethod;
+    prev.just = justVal;
+    prev.extra1 = extra1Val;
+    prev.extra2 = extra2Val;
+
+    let rawPts = (methodOk ? 0.4 : 0) + (justOk ? 0.6 : 0);
+    const penalty = Math.min(0.2, (prev.hints || 0) * 0.05 + Math.max(0, prev.attempts - 1) * 0.05);
+    if (rawPts > 0) {
+        rawPts = Math.max(0.2, Number((rawPts - penalty).toFixed(2)));
+    }
+
+    prev.score = rawPts;
+    prev.solved = methodOk && justOk;
+    appState.mix[q.id] = prev;
+    saveStateToStorage();
+
+    if (prev.solved) {
+        fb.className = "feedback-box ok";
+        fb.style.display = "block";
+        fb.innerHTML = `<strong>✅ ¡Muy bien! Puntuación obtenida: ${fmtEs(prev.score, 2)} / 1,00 pt.</strong><br>${q.explanation}`;
+        showApparatusDiagram(q);
+    } else {
+        document.getElementById("mixApparatusBox").classList.remove("visible");
+        const parts = [];
+        parts.push(methodOk ? "Técnica correcta (0,40 pts)." : "Revisa la técnica elegida.");
+        parts.push(justOk ? "Justificación correcta." : "Revisa la propiedad física o la pregunta adicional.");
+        fb.className = "feedback-box err";
+        fb.style.display = "block";
+        fb.innerHTML = `<strong>❌ Aún no es del todo correcto (${fmtEs(prev.score, 2)} / 1,00 pt):</strong> ${parts.join(" ")}`;
+    }
+
+    renderMixNavButtons();
+    refreshGlobalStudentUI();
+}
+
+function showApparatusDiagram(q) {
+    const box = document.getElementById("mixApparatusBox");
+    document.getElementById("mixApparatusSvg").innerHTML = renderApparatusSvg(q.apparatus);
+    document.getElementById("mixApparatusText").innerHTML = `
+        <h4 style="color:#047857; font-size:0.98rem; margin-bottom:4px;">🔬 Esquema de montaje y fundamento</h4>
+        <p style="font-size:0.88rem; color:#1e293b;">${q.explanation}</p>
+    `;
+    box.classList.add("visible");
+}
+
+/* ============================================================================
+   7. LÓGICA PESTAÑA 2: SIMULADOR LIBRE Y CUADERNO GUIADO (13 PROBLEMAS)
+   ============================================================================ */
+function switchConcMode(mode) {
+    const isFree = mode === "free";
+    document.getElementById("subTabFreeBtn").classList.toggle("active", isFree);
+    document.getElementById("subTabGuidedBtn").classList.toggle("active", !isFree);
+    document.getElementById("concFreePanel").style.display = isFree ? "block" : "none";
+    document.getElementById("concGuidedPanel").style.display = isFree ? "none" : "block";
+}
+
+function setFreeConcType(t) {
+    freeConcType = t;
+    document.getElementById("freeTypeMassBtn").className = "type-switch-btn" + (t === "mass" ? " active-mass" : "");
+    document.getElementById("freeTypeVolBtn").className = "type-switch-btn" + (t === "vol" ? " active-vol" : "");
+    renderFreeCalcInputs();
+    runFreeConcentrationCalc();
+}
+
+function getConcUnits() {
+    return freeConcType === "mass"
+        ? { unit: "g", label: "masa", pctName: "% en masa" }
+        : { unit: "mL", label: "volumen", pctName: "% en volumen" };
+}
+
+function renderFreeCalcInputs() {
+    const calcType = document.getElementById("freeCalcType").value;
+    const u = getConcUnits().unit;
+    const trap = document.getElementById("freeSolventTrap");
+    trap.style.display = calcType === "pct_from_solvent" ? "block" : "none";
+
+    const wrap = document.getElementById("freeDynamicInputs");
+    if (calcType === "pct_from_total") {
+        wrap.innerHTML = `
+            <div class="field-group"><label>Soluto (${u}):</label><input type="number" id="fSol" class="edu-input" value="20" step="any" min="0.01"></div>
+            <div class="field-group"><label>Disolución total (${u}):</label><input type="number" id="fTot" class="edu-input" value="200" step="any" min="0.01"></div>
+        `;
+    } else if (calcType === "pct_from_solvent") {
+        wrap.innerHTML = `
+            <div class="field-group"><label>Soluto (${u}):</label><input type="number" id="fSol" class="edu-input" value="30" step="any" min="0.01"></div>
+            <div class="field-group"><label>Disolvente (${u}):</label><input type="number" id="fSolv" class="edu-input" value="270" step="any" min="0.01"></div>
+        `;
+    } else if (calcType === "solute_amount") {
+        wrap.innerHTML = `
+            <div class="field-group"><label>Concentración (%):</label><input type="number" id="fPct" class="edu-input" value="15" step="any" min="0.01" max="100"></div>
+            <div class="field-group"><label>Disolución total (${u}):</label><input type="number" id="fTot" class="edu-input" value="80" step="any" min="0.01"></div>
+        `;
+    } else if (calcType === "prepare_sol") {
+        wrap.innerHTML = `
+            <div class="field-group"><label>Concentración deseada (%):</label><input type="number" id="fPct" class="edu-input" value="2" step="any" min="0.01" max="99.9"></div>
+            <div class="field-group"><label>Total de disolución a preparar (${u}):</label><input type="number" id="fTot" class="edu-input" value="500" step="any" min="0.01"></div>
+        `;
+    } else {
+        wrap.innerHTML = `
+            <div class="field-group"><label>Cantidad de soluto (${u}):</label><input type="number" id="fSol" class="edu-input" value="3" step="any" min="0.01"></div>
+            <div class="field-group"><label>Concentración (%):</label><input type="number" id="fPct" class="edu-input" value="0.5" step="any" min="0.01" max="100"></div>
+        `;
+    }
+}
+
+function runFreeConcentrationCalc() {
+    const calcType = document.getElementById("freeCalcType").value;
+    const u = getConcUnits().unit;
+    const pctName = getConcUnits().pctName;
+
+    let pctVal = 0;
+    let solVal = 0;
+    let totVal = 0;
+    let solvVal = 0;
+
+    if (calcType === "pct_from_total") {
+        solVal = Math.max(0.001, parseFloat(document.getElementById("fSol")?.value) || 0);
+        totVal = Math.max(solVal, parseFloat(document.getElementById("fTot")?.value) || solVal);
+        pctVal = (solVal / totVal) * 100;
+        solvVal = Math.max(0, totVal - solVal);
+
+        document.getElementById("freeStep1").innerHTML = `Soluto = <strong>${fmtEs(solVal, 2)} ${u}</strong> · Total = <strong>${fmtEs(totVal, 2)} ${u}</strong>. Pide ${pctName}.`;
+        document.getElementById("freeStep2").innerHTML = `Relación: ${fmtEs(solVal, 2)} ${u} en ${fmtEs(totVal, 2)} ${u}.`;
+        document.getElementById("freeStep3").innerHTML = `(${fmtEs(solVal, 2)} / ${fmtEs(totVal, 2)}) × 100 = <strong>${fmtEs(pctVal, 2)} %</strong>.`;
+        document.getElementById("freeStep4").innerHTML = `${fmtEs(pctVal, 2)} % significa ${fmtEs(pctVal, 2)} ${u} de soluto por cada 100 ${u}. ✔`;
+    } else if (calcType === "pct_from_solvent") {
+        solVal = Math.max(0.001, parseFloat(document.getElementById("fSol")?.value) || 0);
+        solvVal = Math.max(0.001, parseFloat(document.getElementById("fSolv")?.value) || 0);
+        totVal = solVal + solvVal;
+        pctVal = (solVal / totVal) * 100;
+
+        document.getElementById("freeStep1").innerHTML = `Soluto = <strong>${fmtEs(solVal, 2)} ${u}</strong> · Disolvente = <strong>${fmtEs(solvVal, 2)} ${u}</strong>.`;
+        document.getElementById("freeStep2").innerHTML = `Total = ${fmtEs(solVal, 2)} + ${fmtEs(solvVal, 2)} = <strong>${fmtEs(totVal, 2)} ${u}</strong>.`;
+        document.getElementById("freeStep3").innerHTML = `(${fmtEs(solVal, 2)} / ${fmtEs(totVal, 2)}) × 100 = <strong>${fmtEs(pctVal, 2)} %</strong>.`;
+        document.getElementById("freeStep4").innerHTML = `Se divide entre el total (${fmtEs(totVal, 2)} ${u}), no entre ${fmtEs(solvVal, 2)} ${u}. ✔`;
+    } else if (calcType === "solute_amount") {
+        pctVal = Math.min(100, Math.max(0.01, parseFloat(document.getElementById("fPct")?.value) || 0));
+        totVal = Math.max(0.01, parseFloat(document.getElementById("fTot")?.value) || 0);
+        solVal = totVal * (pctVal / 100);
+        solvVal = Math.max(0, totVal - solVal);
+
+        document.getElementById("freeStep1").innerHTML = `Concentración = <strong>${fmtEs(pctVal, 2)} %</strong> · Total = <strong>${fmtEs(totVal, 2)} ${u}</strong>.`;
+        document.getElementById("freeStep2").innerHTML = `${fmtEs(pctVal, 2)} ${u} en 100 ${u} = <strong>${fmtEs(pctVal / 100, 3)} ${u}</strong> por cada ${u}.`;
+        document.getElementById("freeStep3").innerHTML = `Soluto = ${fmtEs(totVal, 2)} × ${fmtEs(pctVal / 100, 3)} = <strong>${fmtEs(solVal, 2)} ${u}</strong>.`;
+        document.getElementById("freeStep4").innerHTML = `${fmtEs(solVal, 2)} ${u} es menor que ${fmtEs(totVal, 2)} ${u}. ✔`;
+    } else if (calcType === "prepare_sol") {
+        pctVal = Math.min(99.9, Math.max(0.01, parseFloat(document.getElementById("fPct")?.value) || 0));
+        totVal = Math.max(0.01, parseFloat(document.getElementById("fTot")?.value) || 0);
+        solVal = totVal * (pctVal / 100);
+        solvVal = Math.max(0, totVal - solVal);
+
+        document.getElementById("freeStep1").innerHTML = `Preparar <strong>${fmtEs(totVal, 2)} ${u}</strong> al <strong>${fmtEs(pctVal, 2)} %</strong>.`;
+        document.getElementById("freeStep2").innerHTML = `Soluto por cada ${u} = ${fmtEs(pctVal / 100, 3)} ${u}/${u}.`;
+        document.getElementById("freeStep3").innerHTML = `Soluto = <strong>${fmtEs(solVal, 2)} ${u}</strong> · Disolvente = ${fmtEs(totVal, 2)} − ${fmtEs(solVal, 2)} = <strong>${fmtEs(solvVal, 2)} ${u}</strong>.`;
+        document.getElementById("freeStep4").innerHTML = `${fmtEs(solVal, 2)} + ${fmtEs(solvVal, 2)} = ${fmtEs(totVal, 2)} ${u}. ✔`;
+    } else {
+        solVal = Math.max(0.01, parseFloat(document.getElementById("fSol")?.value) || 0);
+        pctVal = Math.min(100, Math.max(0.01, parseFloat(document.getElementById("fPct")?.value) || 0));
+        totVal = solVal / (pctVal / 100);
+        solvVal = Math.max(0, totVal - solVal);
+
+        document.getElementById("freeStep1").innerHTML = `Soluto = <strong>${fmtEs(solVal, 2)} ${u}</strong> · Equivale al <strong>${fmtEs(pctVal, 2)} %</strong>.`;
+        document.getElementById("freeStep2").innerHTML = `Factor decimal = ${fmtEs(pctVal / 100, 4)}.`;
+        document.getElementById("freeStep3").innerHTML = `Total = ${fmtEs(solVal, 2)} / ${fmtEs(pctVal / 100, 4)} = <strong>${fmtEs(totVal, 2)} ${u}</strong>.`;
+        document.getElementById("freeStep4").innerHTML = `${fmtEs(totVal, 2)} × ${fmtEs(pctVal / 100, 4)} = ${fmtEs(solVal, 2)} ${u}. ✔`;
+    }
+
+    renderConcVisuals(pctVal, solVal, solvVal, totVal, u);
+}
+
+function renderConcVisuals(pct, sol, solv, tot, unit) {
+    const ratio = tot > 0 ? Math.min(1, Math.max(0, sol / tot)) : 0;
+    const solHeight = Math.round(ratio * 92);
+    const solvHeight = Math.max(0, 92 - solHeight);
+
+    document.getElementById("freeBeakerSvgWrap").innerHTML = `
+        <svg viewBox="0 0 150 130" width="135" height="115">
+            <rect x="35" y="16" width="80" height="96" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+            <rect x="37" y="${110 - solvHeight - solHeight}" width="76" height="${solHeight}" fill="#ec4899" opacity="0.85"/>
+            <rect x="37" y="${110 - solvHeight}" width="76" height="${solvHeight}" fill="#7dd3fc" opacity="0.75"/>
+            <text x="75" y="125" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">
+                Soluto: ${fmtEs(sol, 1)} ${unit} · Total: ${fmtEs(tot, 1)} ${unit}
+            </text>
+        </svg>
+    `;
+
+    const grid = document.getElementById("freeGrid100");
+    const clampedPct = Math.min(100, Math.max(0, pct));
+    const fullCells = Math.floor(clampedPct);
+    const hasHalf = (clampedPct - fullCells) >= 0.25;
+
+    let cellsHtml = "";
+    for (let i = 0; i < 100; i++) {
+        let cls = "cell-100";
+        if (i < fullCells) cls += " on";
+        else if (i === fullCells && hasHalf) cls += " half";
+        cellsHtml += `<div class="${cls}"></div>`;
+    }
+    grid.innerHTML = cellsHtml;
+    document.getElementById("freeGrid100Label").textContent = `${fmtEs(clampedPct, 1)} de cada 100 partes`;
+}
+
+function initGuidedExercises() {
+    setGuidedLevelFilter("ALL");
+}
+
+function setGuidedLevelFilter(lvl) {
+    currentGuidedFilter = lvl;
+    ["ALL", "R", "E", "A"].forEach(k => {
+        const btn = document.getElementById("lvlFilter" + k);
+        if (btn) btn.classList.toggle("active", k === lvl);
+    });
+
+    const list = getFilteredGuidedExercises();
+    if (list.length > 0 && !list.some(item => item.id === currentGuidedId)) {
+        currentGuidedId = list[0].id;
+    }
+
+    renderGuidedNav();
+    renderCurrentGuidedExercise();
+}
+
+function getFilteredGuidedExercises() {
+    if (currentGuidedFilter === "ALL") return GUIDED_EXERCISES;
+    return GUIDED_EXERCISES.filter(ex => ex.level === currentGuidedFilter);
+}
+
+function renderGuidedNav() {
+    const nav = document.getElementById("guidedNavButtons");
+    const list = getFilteredGuidedExercises();
+
+    nav.innerHTML = list.map(ex => {
+        const st = appState.conc[ex.id];
+        const isSolved = st && st.solved;
+        const isActive = ex.id === currentGuidedId;
+        return `<button type="button"
+            class="item-num-btn ${isActive ? "active" : ""} ${isSolved ? "solved" : ""}"
+            onclick="selectGuidedExercise(${ex.id})">
+            ${ex.id}
+        </button>`;
+    }).join("");
+}
+
+function selectGuidedExercise(id) {
+    currentGuidedId = id;
+    renderGuidedNav();
+    renderCurrentGuidedExercise();
+}
+
+function renderCurrentGuidedExercise() {
+    const ex = GUIDED_EXERCISES.find(item => item.id === currentGuidedId) || GUIDED_EXERCISES[0];
+    currentGuidedId = ex.id;
+    const saved = appState.conc[ex.id] || { values: {}, solved: false, score: 0 };
+
+    const lvlNames = { R: "R · Refuerzo", E: "E · Estándar", A: "A · Ampliación" };
+
+    const inputsHtml = ex.fields.map(f => {
+        const val = saved.values && saved.values[f.key] !== undefined ? saved.values[f.key] : "";
+        return `<div class="field-group" style="margin-bottom:0;">
+            <label for="gInput_${f.key}">${f.label}:</label>
+            <input type="number" step="any" id="gInput_${f.key}" class="edu-input" value="${val}" placeholder="Escribe el valor">
+        </div>`;
+    }).join("");
+
+    const fbHtml = saved.solved
+        ? `<div class="feedback-box ok" style="display:block;">
+            <strong>✅ Ejercicio resuelto (${fmtEs(saved.score, 2)} / 1,00 pt).</strong> Revisa el andamio en 4 pasos más abajo.
+           </div>`
+        : `<div class="feedback-box" id="guidedFeedback"></div>`;
+
+    document.getElementById("guidedWorkCard").innerHTML = `
+        <div class="meta-row">
+            <span class="lvl-pill lvl-${ex.level}">${lvlNames[ex.level] || ex.level}</span>
+            <span class="tag tag-crit">Criterio ${ex.criteria}</span>
+        </div>
+        <h3 style="font-size:1.1rem; color:var(--secondary); margin-bottom:6px;">${ex.title}</h3>
+        <p style="font-size:0.95rem; margin-bottom:12px;">${ex.statement}</p>
+
+        <div class="guided-fields-grid">${inputsHtml}</div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn btn-primary" onclick="checkGuidedExercise(${ex.id})">✓ Comprobar problema</button>
+            <button type="button" class="btn btn-outline" onclick="toggleGuidedScaffold(${ex.id})">🧱 Ver/Ocultar Andamio (4 pasos)</button>
+        </div>
+
+        ${fbHtml}
+
+        <div id="guidedScaffoldBox_${ex.id}" style="display:${saved.solved ? "block" : "none"}; margin-top:14px;">
+            <div class="scaffold-4">
+                <div class="scaf-box scaf-1"><h4>① Datos</h4><div>${ex.scaffold.s1}</div></div>
+                <div class="scaf-box scaf-2"><h4>② «Por cada»</h4><div>${ex.scaffold.s2}</div></div>
+                <div class="scaf-box scaf-3"><h4>③ Cálculo con unidades</h4><div style="white-space:pre-line;">${ex.scaffold.s3}</div></div>
+                <div class="scaf-box scaf-4"><h4>④ Compruebo</h4><div>${ex.scaffold.s4}</div></div>
+            </div>
+        </div>
+    `;
+}
+
+function toggleGuidedScaffold(id) {
+    const box = document.getElementById(`guidedScaffoldBox_${id}`);
+    if (box) {
+        box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+}
+
+function checkGuidedExercise(id) {
+    const ex = GUIDED_EXERCISES.find(item => item.id === id);
+    if (!ex) return;
+
+    const fb = document.getElementById("guidedFeedback") || document.querySelector("#guidedWorkCard .feedback-box");
+    const vals = {};
+    let allFilled = true;
+    let rightCount = 0;
+
+    ex.fields.forEach(f => {
+        const raw = document.getElementById(`gInput_${f.key}`).value.trim();
+        if (raw === "") {
+            allFilled = false;
+            return;
+        }
+        const num = parseFloat(raw);
+        vals[f.key] = raw;
+        if (!Number.isNaN(num) && Math.abs(num - f.expected) <= f.tol) {
+            rightCount++;
+        }
+    });
+
+    if (!allFilled) {
+        fb.className = "feedback-box warn";
+        fb.style.display = "block";
+        fb.innerHTML = "⚠️ Rellena todos los apartados numéricos antes de comprobar.";
+        return;
+    }
+
+    const ratio = rightCount / ex.fields.length;
+    const pts = Number(ratio.toFixed(2));
+    const prev = appState.conc[id] || { attempts: 0 };
+    prev.attempts = (prev.attempts || 0) + 1;
+    prev.values = vals;
+    prev.score = pts;
+    prev.solved = rightCount === ex.fields.length;
+    appState.conc[id] = prev;
+    saveStateToStorage();
+
+    if (prev.solved) {
+        fb.className = "feedback-box ok";
+        fb.style.display = "block";
+        fb.innerHTML = `<strong>✅ ¡Correcto! (${fmtEs(pts, 2)} / 1,00 pt).</strong>`;
+        const scaf = document.getElementById(`guidedScaffoldBox_${id}`);
+        if (scaf) scaf.style.display = "block";
+    } else {
+        fb.className = "feedback-box err";
+        fb.style.display = "block";
+        fb.innerHTML = `<strong>❌ Aciertos: ${rightCount} de ${ex.fields.length} (${fmtEs(pts, 2)} / 1,00 pt).</strong> Revisa los cálculos o abre el Andamio en 4 pasos.`;
+    }
+
+    renderGuidedNav();
+    refreshGlobalStudentUI();
+}
+
+/* ============================================================================
+   8. CÁLCULO DE CALIFICACIONES, CRITERIOS Y ENTREGA MICROSOFT FORMS
+   ============================================================================ */
+function computeGradesSummary() {
+    let mixPts = 0;
+    let mixSolved = 0;
+    MIX_QUESTIONS.forEach(q => {
+        const st = appState.mix[q.id];
+        if (st && typeof st.score === "number") mixPts += st.score;
+        if (st && st.solved) mixSolved++;
+    });
+
+    let concPts = 0;
+    let concSolved = 0;
+    GUIDED_EXERCISES.forEach(ex => {
+        const st = appState.conc[ex.id];
+        if (st && typeof st.score === "number") concPts += st.score;
+        if (st && st.solved) concSolved++;
+    });
+
+    const isBasic = appState.student.route === "basica";
+    let grade10 = 0;
+
+    if (isBasic) {
+        const basicMixIds = BASIC_MIX_IDS;
+        const basicConcIds = GUIDED_EXERCISES.filter(e => e.level === "R").map(e => e.id);
+        let bMix = 0;
+        basicMixIds.forEach(id => { if (appState.mix[id]?.score) bMix += appState.mix[id].score; });
+        let bConc = 0;
+        basicConcIds.forEach(id => { if (appState.conc[id]?.score) bConc += appState.conc[id].score; });
+        const maxBasic = basicMixIds.length + basicConcIds.length;
+        grade10 = Math.min(10, ((bMix + bConc) / maxBasic) * 10);
+    } else {
+        grade10 = Math.min(10, ((mixPts + concPts) / 26) * 10);
+    }
+
+    const criteriaStats = {
+        "1.1": { earned: 0, max: 0, desc: "Propiedades de la materia y disoluciones" },
+        "1.2": { earned: 0, max: 0, desc: "Concentración (% masa y % volumen)" },
+        "2.2": { earned: 0, max: 0, desc: "Selección de técnicas de separación" },
+        "2.3": { earned: 0, max: 0, desc: "Procedimientos en varios pasos" },
+        "3.2": { earned: 0, max: 0, desc: "Porcentajes y magnitudes en contextos" }
+    };
+
+    MIX_QUESTIONS.forEach(q => {
+        const codes = q.criteria.split("·").map(s => s.trim());
+        const sc = appState.mix[q.id]?.score || 0;
+        const share = 1 / codes.length;
+        codes.forEach(c => {
+            if (criteriaStats[c]) {
+                criteriaStats[c].max += share;
+                criteriaStats[c].earned += sc * share;
+            }
+        });
+    });
+
+    GUIDED_EXERCISES.forEach(ex => {
+        const codes = ex.criteria.split("·").map(s => s.trim());
+        const sc = appState.conc[ex.id]?.score || 0;
+        const share = 1 / codes.length;
+        codes.forEach(c => {
+            if (criteriaStats[c]) {
+                criteriaStats[c].max += share;
+                criteriaStats[c].earned += sc * share;
+            }
+        });
+    });
+
+    const seed = `${appState.student.name}|${appState.student.group}|${mixPts.toFixed(2)}|${concPts.toFixed(2)}`;
+    let hash = 0;
+    for (let i = 0; i < seed.length; i++) {
+        hash = ((hash << 5) - hash) + seed.charCodeAt(i);
+        hash |= 0;
+    }
+    const verifyCode = "FYQ-" + String(Math.abs(hash) % 9000 + 1000);
+
+    return {
+        mixPts, mixSolved,
+        concPts, concSolved,
+        grade10,
+        criteriaStats,
+        verifyCode
+    };
+}
+
+function renderReportTab() {
+    const g = computeGradesSummary();
+    const stName = appState.student.name || "Alumno/a sin identificar";
+    const stGroup = appState.student.group || "2.º ESO";
+    const stRoute = appState.student.route === "basica" ? "Ruta básica" : "Ruta completa";
+
+    document.getElementById("reportDateTag").textContent = `Fecha: ${appState.student.date || "-"}`;
+    document.getElementById("kpiFinalGrade").textContent = `${fmtEs(g.grade10, 2)} / 10`;
+    document.getElementById("kpiRouteNote").textContent = stRoute;
+    document.getElementById("kpiMixScore").textContent = `${fmtEs(g.mixPts, 2)} / 13`;
+    document.getElementById("kpiMixProgress").textContent = `${g.mixSolved} / 13 resueltas`;
+    document.getElementById("kpiConcScore").textContent = `${fmtEs(g.concPts, 2)} / 13`;
+    document.getElementById("kpiConcProgress").textContent = `${g.concSolved} / 13 resueltos`;
+    document.getElementById("kpiVerifyCode").textContent = g.verifyCode;
+    document.getElementById("kpiStudentSummary").textContent = `${stName} · ${stGroup}`;
+
+    const critGrid = document.getElementById("criteriaGrid");
+    critGrid.innerHTML = Object.keys(g.criteriaStats).map(code => {
+        const item = g.criteriaStats[code];
+        const pct = item.max > 0 ? Math.round((item.earned / item.max) * 100) : 0;
+        return `<div class="crit-box">
+            <div class="crit-code">Criterio ${code}</div>
+            <div class="crit-val">${pct} %</div>
+            <div class="crit-txt">${item.desc} (${fmtEs(item.earned, 1)}/${fmtEs(item.max, 1)})</div>
+        </div>`;
+    }).join("");
+
+    const critLine = Object.keys(g.criteriaStats).map(code => {
+        const it = g.criteriaStats[code];
+        const p = it.max > 0 ? Math.round((it.earned / it.max) * 100) : 0;
+        return `C${code}:${p}%`;
+    }).join(" | ");
+
+    document.getElementById("formsVal1").textContent = stName;
+    document.getElementById("formsVal2").textContent = stGroup;
+    document.getElementById("formsVal3").textContent = `Nota: ${fmtEs(g.grade10, 2)}/10 | Mezclas: ${fmtEs(g.mixPts, 2)}/13 (${g.mixSolved}/13) | Conc.: ${fmtEs(g.concPts, 2)}/13 (${g.concSolved}/13) | Código: ${g.verifyCode}`;
+    document.getElementById("formsVal4").textContent = `Ruta: ${stRoute} | Criterios: ${critLine} | Mezclas resueltas: ${g.mixSolved}/13 | Concentración resueltos: ${g.concSolved}/13`;
+
+    const tbody = document.getElementById("auditTableBody");
+    const rows = [];
+
+    MIX_QUESTIONS.forEach(q => {
+        const rec = appState.mix[q.id];
+        const status = rec?.solved ? "✅ Correcta" : (rec ? "⚠️ Revisar" : "⏳ Pendiente");
+        const pts = `${fmtEs(rec?.score || 0, 2)} / 1,00`;
+        const ansTxt = rec?.method ? `${METHOD_LABELS[rec.method] || rec.method}` : "Sin responder";
+        rows.push(`<tr>
+            <td>Mezclas · Cuestión ${q.id}</td>
+            <td>${q.criteria}</td>
+            <td>${status}</td>
+            <td>${pts}</td>
+            <td>${ansTxt}</td>
+        </tr>`);
+    });
+
+    GUIDED_EXERCISES.forEach(ex => {
+        const rec = appState.conc[ex.id];
+        const status = rec?.solved ? "✅ Correcto" : (rec ? "⚠️ Revisar" : "⏳ Pendiente");
+        const pts = `${fmtEs(rec?.score || 0, 2)} / 1,00`;
+        const ansTxt = rec?.values ? Object.entries(rec.values).map(([k, v]) => `${k}=${v}`).join(", ") : "Sin responder";
+        rows.push(`<tr>
+            <td>Concentración · ${ex.title}</td>
+            <td>${ex.criteria}</td>
+            <td>${status}</td>
+            <td>${pts}</td>
+            <td>${ansTxt}</td>
+        </tr>`);
+    });
+
+    tbody.innerHTML = rows.join("");
+}
+
+function copyField(elementId, label) {
+    const txt = document.getElementById(elementId)?.textContent || "";
+    const temp = document.createElement("textarea");
+    temp.value = txt;
+    document.body.appendChild(temp);
+    temp.select();
+    try {
+        document.execCommand("copy");
+        showToast(`📋 Copiado: ${label}`);
+    } catch (err) {
+        showToast("⚠️ No se pudo copiar automáticamente");
+    }
+    document.body.removeChild(temp);
+}
+
+function copyAllAndOpenForms() {
+    const f1 = document.getElementById("formsVal1").textContent;
+    const f2 = document.getElementById("formsVal2").textContent;
+    const f3 = document.getElementById("formsVal3").textContent;
+    const f4 = document.getElementById("formsVal4").textContent;
+
+    const bundle = [
+        `1. Nombre y apellidos: ${f1}`,
+        `2. Grupo: ${f2}`,
+        `3. Nota Final y Desglose: ${f3}`,
+        `4. Detalle de respuestas y criterios: ${f4}`
+    ].join("\n");
+
+    const temp = document.createElement("textarea");
+    temp.value = bundle;
+    document.body.appendChild(temp);
+    temp.select();
+    try {
+        document.execCommand("copy");
+        showToast("📋 Resumen copiado · Abriendo Microsoft Forms...");
+    } catch (err) {
+        showToast("Abriendo Microsoft Forms...");
+    }
+    document.body.removeChild(temp);
+
+    window.open(FORMS_DIRECT_URL, "_blank", "noopener,noreferrer");
+}
+
+function resetAllProgress() {
+    localStorage.removeItem(STORAGE_KEY);
+    appState = {
+        student: {
+            name: "",
+            group: "2.º ESO A",
+            route: "completa",
+            date: new Date().toISOString().slice(0, 10)
+        },
+        mix: {},
+        conc: {}
+    };
+    initSeparationLab();
+    initGuidedExercises();
+    refreshGlobalStudentUI();
+    renderReportTab();
+    switchTab("tab1");
+    openStudentModal();
+    showToast("🗑️ Sesión reiniciada");
+}
+
+/* ============================================================================
+   9. INICIALIZACIÓN DE LA APLICACIÓN
+   ============================================================================ */
+document.addEventListener("DOMContentLoaded", () => {
+    loadStateFromStorage();
+    initSeparationLab();
+    renderFreeCalcInputs();
+    runFreeConcentrationCalc();
+    initGuidedExercises();
+    refreshGlobalStudentUI();
+    renderReportTab();
+
+    if (!appState.student.name) {
+        openStudentModal();
+    }
+});
+</script>
+</body>
+</html>
