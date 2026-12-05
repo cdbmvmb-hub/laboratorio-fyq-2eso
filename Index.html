@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorio FyQ 2.º ESO: Mezclas y Concentraciones</title>
+  <style>
+    /* =========================================================================
+       VARIABLES Y ESTILOS BASE (DISEÑO EDUCATIVO LIMPIO Y RESPONSIVO)
+       ========================================================================= */
+    :root {
+      --bg-body: #eef2f7;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent: #0d9488;
+      --accent-light: #ccfbf1;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --border: #cbd5e1;
+      --radius: 12px;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding-bottom: 3rem;
+    }
+
+    /* CABECERA Y NAVEGACIÓN */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 1.4rem 1.5rem 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: #bae6fd;
+      margin-top: 0.15rem;
+    }
+
+    .student-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .student-badge button {
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: 0.24rem 0.72rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .student-badge button:hover {
+      background: #e0f2fe;
+    }
+
+    .student-badge button.btn-new-student {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .student-badge button.btn-new-student:hover {
+      background: #fecaca;
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-top: 0.2rem;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border: none;
+      border-radius: 10px 10px 0 0;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-body);
+      color: var(--primary-dark);
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1180px;
+      margin: 1.5rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TARJETAS Y ELEMENTOS UI */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 1.4rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .card-header h2 {
+      font-size: 1.22rem;
+      color: #0f172a;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .pill.accent {
+      background: var(--accent-light);
+      color: #0f766e;
+    }
+
+    .pill.success {
+      background: var(--success-bg);
+      color: #15803d;
+    }
+
+    /* BOTONES */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: #0f766e;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn-lg {
+      padding: 0.9rem 1.7rem;
+      font-size: 1.05rem;
+      border-radius: 10px;
+    }
+
+    /* FORMULARIOS E INPUTS */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.62rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    /* PANTALLA DE BIENVENIDA / REGISTRO */
+    .onboarding-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .onboarding-overlay.hidden {
+      display: none;
+    }
+
+    .onboarding-modal {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .onboarding-modal h2 {
+      font-size: 1.4rem;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+
+    .onboarding-modal p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* SELECTOR DE CASOS / EJERCICIOS */
+    .case-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .case-chip {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 0.65rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .case-chip:hover {
+      border-color: var(--primary);
+    }
+
+    .case-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .case-chip.solved {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #15803d;
+    }
+
+    .case-chip.solved.active {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    /* LAYOUT LABORATORIO DE SEPARACIÓN */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .svg-stage {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 270px;
+    }
+
+    .feedback-box {
+      margin-top: 1rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-bg);
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.err {
+      background: var(--danger-bg);
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    /* SIMULADOR DE CONCENTRACIÓN Y ANDAMIO */
+    .sim-box {
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .beaker-row {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .beaker-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .scaffold-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .step-card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.95rem;
+    }
+
+    .step-card h4 {
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    /* PESTAÑA DE RESULTADOS LIMPIA (SOLO PDF) */
+    .results-hero {
+      background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 1.8rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .grade-big {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.1;
+      margin: 0.4rem 0;
+    }
+
+    .verification-code {
+      display: inline-block;
+      background: #0f172a;
+      color: #38bdf8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-top: 0.4rem;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.94rem;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0.75rem 0.95rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .summary-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      width: 28%;
+    }
+
+    .criteria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .crit-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+
+    .crit-box .crit-code {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .crit-box .crit-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0.2rem 0;
+    }
+
+    .crit-box .crit-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .teams-guide-box {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      margin-top: 1.4rem;
+    }
+
+    .teams-guide-box h3 {
+      color: #92400e;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .teams-guide-box ol {
+      margin-left: 1.3rem;
+      color: #78350f;
+      font-size: 0.94rem;
+    }
+
+    .teams-guide-box li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* ESTILOS DE IMPRESIÓN / EXPORTACIÓN A PDF */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        color: #000000;
+      }
+      header nav.tabs,
+      .student-badge button,
+      .no-print,
+      .onboarding-overlay {
+        display: none !important;
+      }
+      header {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 1rem;
+      }
+      main {
+        margin-top: 0.8rem;
+        padding: 0;
+        max-width: 100%;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        break-inside: avoid;
+      }
+      .results-hero {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MODAL INICIAL DE IDENTIFICACIÓN DEL ALUMNO -->
+  <div id="onboardingModal" class="onboarding-overlay">
+    <div class="onboarding-modal">
+      <h2>Laboratorio Virtual · Física y Química 2.º ESO</h2>
+      <p>Introduce tus datos antes de comenzar. Tu progreso se guardará con tu nombre y grupo en este navegador y aparecerá en tu informe PDF final.</p>
+      <div class="form-group" style="margin-bottom: 0.9rem;">
+        <label for="inputStudentName">Nombre y apellidos del alumno/a *</label>
+        <input type="text" id="inputStudentName" placeholder="Ej. Lucía Fernández García" required>
+      </div>
+      <div class="form-grid" style="margin-bottom: 1.25rem;">
+        <div class="form-group">
+          <label for="inputStudentGroup">Grupo *</label>
+          <select id="inputStudentGroup">
+            <option value="2.º ESO A">2.º ESO A</option>
+            <option value="2.º ESO B">2.º ESO B</option>
+            <option value="2.º ESO C">2.º ESO C</option>
+            <option value="2.º ESO D">2.º ESO D</option>
+            <option value="2.º ESO PMAR / DIV">2.º ESO PMAR / DIV</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="inputStudentRoute">Itinerario de trabajo</label>
+          <select id="inputStudentRoute">
+            <option value="Ruta completa (26 actividades)">Ruta completa (13 + 13)</option>
+            <option value="Ruta esencial (primeros 8 de cada bloque)">Ruta esencial (8 + 8)</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" style="width: 100%;" onclick="saveStudentProfile()">Comenzar práctica de laboratorio</button>
+    </div>
+  </div>
+
+  <!-- CABECERA PRINCIPAL -->
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>Laboratorio Virtual FyQ · 2.º ESO</h1>
+          <p>Sistemas Materiales: Técnicas de Separación y Concentración de Disoluciones</p>
+        </div>
+        <div class="student-badge">
+          <span id="headerStudentInfo">Alumno/a: Sin identificar</span>
+          <button type="button" onclick="openProfileModal(false)">Cambiar datos</button>
+          <button type="button" class="btn-new-student" onclick="openProfileModal(true)">Nuevo alumno</button>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-mezclas" onclick="switchTab('tab-mezclas', this)">
+          1. Separación de Mezclas (<span id="badgeMezclas">0/13</span>)
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-conc" onclick="switchTab('tab-conc', this)">
+          2. Concentración de Disoluciones (<span id="badgeConc">0/13</span>)
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-resultados" onclick="switchTab('tab-resultados', this)">
+          3. Mis Resultados y Descarga PDF
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PESTAÑA 1: LABORATORIO DE SEPARACIÓN DE MEZCLAS (13 CASOS) -->
+    <section id="tab-mezclas" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Bloque 1 · Identificación y Separación de Sistemas Materiales</h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Analiza la mezcla, identifica su tipo, la propiedad física clave y el montaje de laboratorio adecuado.</p>
+          </div>
+          <span class="pill" id="mezclasScorePill">Aciertos: 0 / 13</span>
+        </div>
+
+        <div class="case-selector" id="mezclasSelector"></div>
+
+        <div class="lab-grid">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+              <span class="pill accent" id="mezclaCaseTag">Caso 1 de 13</span>
+              <span style="font-size:0.82rem; color:var(--text-muted);" id="mezclaCritTag">Criterios: 1.1 · 2.2 · 3.2</span>
+            </div>
+            <h3 id="mezclaTitle" style="font-size:1.15rem; margin-bottom:0.4rem;">Mezcla de arena y agua</h3>
+            <p id="mezclaDesc" style="color:var(--text-muted); margin-bottom:1rem;">Disponemos de un vaso con agua turbia que contiene arena fina en suspensión que acaba depositándose en el fondo.</p>
+
+            <div class="svg-stage" id="mezclaSvgContainer"></div>
+          </div>
+
+          <div style="background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:12px; padding:1.2rem;">
+            <h4 style="margin-bottom:0.85rem; color:#0f172a;">Protocolo de separación en el laboratorio</h4>
+
+            <div class="form-group" style="margin-bottom:0.85rem;">
+              <label for="selTipoMezcla">1. Clasificación del sistema material:</label>
+              <select id="selTipoMezcla">
+                <option value="">-- Selecciona una opción --</option>
+                <option value="heterogenea_sl">Mezcla heterogénea (sólido + líquido)</option>
+                <option value="heterogenea_ss">Mezcla heterogénea (sólido + sólido)</option>
+                <option value="heterogenea_ll">Mezcla heterogénea (líquidos inmiscibles)</option>
+                <option value="homogenea_sl">Mezcla homogénea / disolución (sólido + líquido)</option>
+                <option value="homogenea_ll">Mezcla homogénea / disolución (líquidos miscibles)</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0.85rem;">
+              <label for="selPropiedad">2. Propiedad física diferencial aprovechada:</label>
+              <select id="selPropiedad">
+                <option value="">-- Selecciona la propiedad clave --</option>
+                <option value="tamano_particula">Diferente tamaño de partícula</option>
+                <option value="densidad">Diferente densidad entre fases</option>
+                <option value="magnetismo">Propiedades magnéticas (ferromagnetismo)</option>
+                <option value="solubilidad_evap">Solubilidad y punto de ebullición (volatilidad del disolvente)</option>
+                <option value="punto_ebullicion">Diferente temperatura de ebullición entre líquidos</option>
+                <option value="sublimacion">Capacidad de sublimar al calentar</option>
+                <option value="capilaridad">Diferente afinidad / velocidad de arrastre (capilaridad)</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label for="selTecnica">3. Técnica y montaje de laboratorio adecuado:</label>
+              <select id="selTecnica">
+                <option value="">-- Selecciona la técnica de separación --</option>
+                <option value="filtracion">Filtración (embudo cónico + papel de filtro)</option>
+                <option value="decantacion_embudo">Decantación con embudo de decantación</option>
+                <option value="sedimentacion">Sedimentación y decantación simple</option>
+                <option value="imantacion">Separación magnética (imantación)</option>
+                <option value="tamizado">Tamizado (criba o tamiz)</option>
+                <option value="cristalizacion">Evaporación / Cristalización (cristalizador)</option>
+                <option value="destilacion">Destilación simple (matraz, termómetro y refrigerante)</option>
+                <option value="sublimacion">Sublimación regresiva (cápsula y embudo invertido)</option>
+                <option value="cromatografia">Cromatografía en papel</option>
+                <option value="centrifugacion">Centrifugación</option>
+              </select>
+            </div>
+
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="checkMezcla()">Comprobar técnica</button>
+              <button type="button" class="btn btn-outline" onclick="nextMezcla()">Siguiente caso →</button>
+            </div>
+
+            <div id="mezclaFeedback" class="feedback-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: SIMULADOR Y CUADERNO DE CONCENTRACIÓN (13 PROBLEMAS) -->
+    <section id="tab-conc" class="tab-panel">
+      <div class="sim-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem;">
+          <h3 style="color:#0369a1; font-size:1.1rem;">Banco de pruebas visual · Preparación de una disolución</h3>
+          <span class="pill">Simulador interactivo</span>
+        </div>
+        <div class="beaker-row">
+          <div>
+            <div class="form-grid" style="margin-bottom:0.8rem;">
+              <div class="form-group">
+                <label for="simSoluto">Masa de soluto (g): <strong id="simSolutoVal">25</strong> g</label>
+                <input type="range" id="simSoluto" min="5" max="100" value="25" oninput="updateSimulator()">
+              </div>
+              <div class="form-group">
+                <label for="simDisolvente">Masa de agua / disolvente (g): <strong id="simDisolventeVal">100</strong> g</label>
+                <input type="range" id="simDisolvente" min="50" max="400" step="10" value="100" oninput="updateSimulator()">
+              </div>
+            </div>
+            <p style="font-size:0.92rem; color:var(--text-main);" id="simSummaryText">
+              Masa total de disolución = <strong>125 g</strong> · Concentración = <strong>20,00 % en masa</strong> (20,00 g de soluto por cada 100 g de disolución).
+            </p>
+          </div>
+          <div style="text-align:center;">
+            <svg id="simBeakerSvg" width="180" height="135" viewBox="0 0 180 135">
+              <rect x="40" y="15" width="100" height="105" rx="8" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+              <rect id="simLiquidRect" x="43" y="55" width="94" height="62" rx="4" fill="#0284c7" fill-opacity="0.35"/>
+              <line x1="40" y1="35" x2="55" y2="35" stroke="#64748b" stroke-width="2"/>
+              <line x1="40" y1="60" x2="55" y2="60" stroke="#64748b" stroke-width="2"/>
+              <line x1="40" y1="85" x2="55" y2="85" stroke="#64748b" stroke-width="2"/>
+              <text id="simSvgLabel" x="90" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">20,0 %</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Bloque 2 · Cuaderno Guiado de Concentración de Disoluciones</h2>
+            <p style="font-size:0.9rem; color:var(--text-muted);">Resuelve cada problema siguiendo los 4 pasos del andamio científico. Se admite coma o punto decimal (±0,15 de tolerancia).</p>
+          </div>
+          <span class="pill accent" id="concScorePill">Resueltos: 0 / 13</span>
+        </div>
+
+        <div class="case-selector" id="concSelector"></div>
+
+        <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:1.2rem; margin-bottom:1.1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
+            <span class="pill" id="concCaseTag">Problema 1 de 13</span>
+            <span style="font-size:0.82rem; color:var(--text-muted);" id="concCritTag">Criterios: 1.2 · 2.3 · 3.2</span>
+          </div>
+          <h3 id="concTitle" style="font-size:1.12rem; margin-bottom:0.35rem;">Suero salino isotónico</h3>
+          <p id="concEnunciado" style="font-size:1rem; color:#0f172a;">Preparamos una disolución disolviendo 9 g de cloruro de sodio (sal) en 991 g de agua destilada. Calcula el porcentaje en masa de sal en la disolución.</p>
+        </div>
+
+        <div class="scaffold-steps">
+          <div class="step-card">
+            <h4>Paso 1 · Identifica la magnitud incógnita</h4>
+            <label for="step1Magnitude" style="font-size:0.84rem; color:var(--text-muted);">¿Qué nos pide calcular el enunciado?</label>
+            <select id="step1Magnitude" style="margin-top:0.35rem;">
+              <option value="">-- Elige la magnitud --</option>
+              <option value="pct_masa">Porcentaje en masa (% m/m)</option>
+              <option value="pct_vol">Porcentaje en volumen (% V/V)</option>
+              <option value="masa_soluto">Masa de soluto (g)</option>
+              <option value="vol_soluto">Volumen de soluto (mL o L)</option>
+              <option value="masa_disolucion">Masa total de disolución (g)</option>
+            </select>
+          </div>
+
+          <div class="step-card">
+            <h4>Paso 2 · Elige la expresión matemática</h4>
+            <label for="step2Formula" style="font-size:0.84rem; color:var(--text-muted);">Selecciona la fórmula correcta:</label>
+            <select id="step2Formula" style="margin-top:0.35rem;">
+              <option value="">-- Elige la fórmula --</option>
+              <option value="f_pct_m">% masa = (m_soluto / m_disolución) · 100</option>
+              <option value="f_pct_v">% volumen = (V_soluto / V_disolución) · 100</option>
+              <option value="f_m_sol">m_soluto = (% masa · m_disolución) / 100</option>
+              <option value="f_v_sol">V_soluto = (% volumen · V_disolución) / 100</option>
+              <option value="f_m_dis">m_disolución = (m_soluto · 100) / % masa</option>
+            </select>
+          </div>
+
+          <div class="step-card">
+            <h4>Paso 3 · Masa o volumen total de disolución</h4>
+            <label for="step3Total" style="font-size:0.84rem; color:var(--text-muted);" id="step3Label">Indica el valor de la disolución total (g o mL):</label>
+            <input type="text" id="step3Total" placeholder="Ej. 1000" style="margin-top:0.35rem;">
+          </div>
+
+          <div class="step-card">
+            <h4>Paso 4 · Resultado final y unidad</h4>
+            <div style="display:flex; gap:0.45rem; margin-top:0.35rem;">
+              <input type="text" id="step4Result" placeholder="Valor numérico">
+              <select id="step4Unit" style="max-width:115px;">
+                <option value="%">%</option>
+                <option value="g">g</option>
+                <option value="mL">mL</option>
+                <option value="L">L</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:0.7rem; flex-wrap:wrap; margin-top:1.15rem;">
+          <button type="button" class="btn btn-accent" onclick="checkConc()">Comprobar problema</button>
+          <button type="button" class="btn btn-outline" onclick="nextConc()">Siguiente problema →</button>
+        </div>
+
+        <div id="concFeedback" class="feedback-box"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: MIS RESULTADOS Y DESCARGA PDF (LIMPIA Y DIRECTA) -->
+    <section id="tab-resultados" class="tab-panel">
+      <div class="card">
+        <div class="results-hero">
+          <span class="pill success">Informe Oficial de Evaluación · 2.º ESO</span>
+          <h2 style="margin-top:0.5rem; font-size:1.35rem; color:#0f172a;" id="resHeroStudent">Alumno/a: Sin identificar</h2>
+          <div class="grade-big" id="resBigGrade">0,00 / 10</div>
+          <p style="color:var(--text-muted); font-size:0.95rem;" id="resBreakdownLine">
+            Bloque 1 (Separación de Mezclas): 0/13 · Bloque 2 (Concentraciones): 0/13
+          </p>
+          <div class="verification-code" id="resVerificationCode">Código de verificación: FYQ-0000</div>
+
+          <div class="no-print" style="margin-top:1.35rem;">
+            <button type="button" class="btn btn-primary btn-lg" onclick="downloadResultsPdf()">
+              Guardar / Descargar Resultados en PDF
+            </button>
+          </div>
+        </div>
+
+        <h3 style="font-size:1.08rem; color:#0f172a; margin-bottom:0.4rem;">Ficha resumen de la práctica</h3>
+        <table class="summary-table">
+          <tbody>
+            <tr>
+              <th>Alumno/a y Grupo</th>
+              <td id="tblStudent">Sin identificar</td>
+            </tr>
+            <tr>
+              <th>Itinerario seleccionado</th>
+              <td id="tblRoute">Ruta completa (26 actividades)</td>
+            </tr>
+            <tr>
+              <th>Fecha y hora del informe</th>
+              <td id="tblTimestamp">--</td>
+            </tr>
+            <tr>
+              <th>Bloque 1 · Separación de Mezclas</th>
+              <td id="tblMezclasDetail">0 de 13 casos completados</td>
+            </tr>
+            <tr>
+              <th>Bloque 2 · Concentraciones</th>
+              <td id="tblConcDetail">0 de 13 problemas resueltos</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="font-size:1.08rem; color:#0f172a; margin-top:1.4rem; margin-bottom:0.3rem;">Desglose por Criterios de Evaluación (LOMLOE · 2.º ESO)</h3>
+        <div class="criteria-grid">
+          <div class="crit-box">
+            <div class="crit-code">Criterio 1.1</div>
+            <div class="crit-val" id="crit11Val">0 %</div>
+            <div class="crit-desc">Identifica sistemas materiales y propiedades</div>
+          </div>
+          <div class="crit-box">
+            <div class="crit-code">Criterio 1.2</div>
+            <div class="crit-val" id="crit12Val">0 %</div>
+            <div class="crit-desc">Aplica magnitudes y fórmulas de concentración</div>
+          </div>
+          <div class="crit-box">
+            <div class="crit-code">Criterio 2.2</div>
+            <div class="crit-val" id="crit22Val">0 %</div>
+            <div class="crit-desc">Selecciona técnicas de separación adecuadas</div>
+          </div>
+          <div class="crit-box">
+            <div class="crit-code">Criterio 2.3</div>
+            <div class="crit-val" id="crit23Val">0 %</div>
+            <div class="crit-desc">Resuelve cálculos cuantitativos con unidades</div>
+          </div>
+          <div class="crit-box">
+            <div class="crit-code">Criterio 3.2</div>
+            <div class="crit-val" id="crit32Val">0 %</div>
+            <div class="crit-desc">Comunica resultados con rigor científico</div>
+          </div>
+        </div>
+
+        <div class="teams-guide-box no-print">
+          <h3>¿Cómo entregar este informe en Microsoft Teams?</h3>
+          <ol>
+            <li>Pulsa el botón azul <strong>«Guardar / Descargar Resultados en PDF»</strong> situado arriba.</li>
+            <li>En la ventana de impresión que se abre, selecciona como destino <strong>«Guardar como PDF»</strong> (o <em>Microsoft Print to PDF</em>) y guárdalo con tu nombre.</li>
+            <li>Ve a la <strong>Tarea de Microsoft Teams</strong>, pulsa <strong>+ Adjuntar</strong>, sube ese archivo PDF y haz clic en <strong>Entregar</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const MEZCLAS_DATA = [
+      { id: 1, titulo: "Agua con arena de playa", desc: "Disponemos de un vaso de precipitados con agua y granos de arena insolubles que no atraviesan los poros de un papel de filtro.", tipo: "heterogenea_sl", propiedad: "tamano_particula", tecnica: "filtracion", explicacion: "Es una mezcla heterogénea sólido-líquido. Al tener distinto tamaño de partícula, el papel de filtro retiene la arena y deja pasar el agua.", svgType: "filtracion" },
+      { id: 2, titulo: "Aceite de oliva y agua", desc: "En un recipiente tenemos dos líquidos que no se mezclan entre sí: el aceite flota formando una capa superior sobre el agua.", tipo: "heterogenea_ll", propiedad: "densidad", tecnica: "decantacion_embudo", explicacion: "Son líquidos inmiscibles con distinta densidad (el agua es más densa y queda abajo). Con el embudo de decantación abrimos la llave para recoger primero el agua.", svgType: "decantacion" },
+      { id: 3, titulo: "Limaduras de hierro y azufre en polvo", desc: "Se ha mezclado por accidente polvo amarillo de azufre con finas limaduras metálicas de hierro.", tipo: "heterogenea_ss", propiedad: "magnetismo", tecnica: "imantacion", explicacion: "El hierro es ferromagnético y es atraído por un imán, mientras que el azufre no presenta propiedades magnéticas.", svgType: "imantacion" },
+      { id: 4, titulo: "Sal común disuelta en agua (salmuera)", desc: "Queremos recuperar los cristales sólidos de cloruro de sodio que están completamente disueltos en agua formando una única fase.", tipo: "homogenea_sl", propiedad: "solubilidad_evap", tecnica: "cristalizacion", explicacion: "Es una mezcla homogénea (disolución). Al evaporar lentamente el agua en un cristalizador, el soluto recupera su estructura cristalina.", svgType: "cristalizacion" },
+      { id: 5, titulo: "Alcohol etílico (78 °C) y agua (100 °C)", desc: "Tenemos una disolución transparente de etanol en agua y queremos separar y recoger ambos líquidos por separado.", tipo: "homogenea_ll", propiedad: "punto_ebullicion", tecnica: "destilacion", explicacion: "Al ser líquidos miscibles con distinto punto de ebullición, la destilación simple vaporiza primero el alcohol (78 °C) y lo condensa en el refrigerante.", svgType: "destilacion" },
+      { id: 6, titulo: "Grava gruesa y arena fina", desc: "En una muestra de suelo de construcción hay piedras pequeñas mezcladas con arena muy fina en estado seco.", tipo: "heterogenea_ss", propiedad: "tamano_particula", tecnica: "tamizado", explicacion: "El tamizado separa sólidos de distinto tamaño mediante una malla metálica o criba que deja pasar la arena y retiene la grava.", svgType: "tamizado" },
+      { id: 7, titulo: "Yodo sólido mezclado con arena", desc: "El yodo sólido pasa directamente a gas violeta al calentarse suavemente sin pasar por estado líquido, mientras la arena permanece inalterada.", tipo: "heterogenea_ss", propiedad: "sublimacion", tecnica: "sublimacion", explicacion: "Aprovechamos la capacidad de sublimación del yodo: al calentar sublima y vuelve a solidificar (sublimación regresiva) en las paredes frías del embudo invertido.", svgType: "sublimacion" },
+      { id: 8, titulo: "Pigmentos de tinta negra de rotulador", desc: "Queremos comprobar qué colorantes componen la tinta de un rotulador utilizando una tira de papel poroso y alcohol como eluyente.", tipo: "homogenea_ll", propiedad: "capilaridad", tecnica: "cromatografia", explicacion: "La cromatografía en papel separa los componentes de una mezcla homogénea según su diferente velocidad de arrastre por capilaridad.", svgType: "cromatografia" },
+      { id: 9, titulo: "Componentes de una muestra de sangre (plasma y células)", desc: "En un laboratorio clínico se necesita separar rápidamente los glóbulos rojos del plasma sanguíneo, que tienen densidades muy próximas.", tipo: "heterogenea_sl", propiedad: "densidad", tecnica: "centrifugacion", explicacion: "La centrifugación acelera la sedimentación mediante giro a alta velocidad, separando fases de distinta densidad.", svgType: "centrifugacion" },
+      { id: 10, titulo: "Gasolina y agua en un depósito", desc: "La gasolina es insoluble en agua y menos densa que esta, quedando en la parte superior del recipiente.", tipo: "heterogenea_ll", propiedad: "densidad", tecnica: "decantacion_embudo", explicacion: "Dos líquidos inmiscibles con distinta densidad se separan con precisión mediante un embudo de decantación.", svgType: "decantacion" },
+      { id: 11, titulo: "Sulfato de cobre(II) disuelto en agua", desc: "Una disolución azul transparente de sulfato de cobre(II) en agua se deja reposar en un recipiente ancho y poco profundo para obtener cristales azules.", tipo: "homogenea_sl", propiedad: "solubilidad_evap", tecnica: "cristalizacion", explicacion: "Mediante cristalización se evapora el disolvente (agua) y se obtienen cristales puros del soluto sólido.", svgType: "cristalizacion" },
+      { id: 12, titulo: "Serrín de madera y clavos de acero", desc: "En el taller de tecnología han caído clavos de acero dentro de un cubo lleno de serrín seco.", tipo: "heterogenea_ss", propiedad: "magnetismo", tecnica: "imantacion", explicacion: "Pasando un imán por la mezcla heterogénea sólida se extraen todos los clavos ferromagnéticos.", svgType: "imantacion" },
+      { id: 13, titulo: "Posos de café molido en agua caliente", desc: "Tras preparar una infusión de café molido, queremos obtener el líquido limpio libre de partículas sólidas en suspensión.", tipo: "heterogenea_sl", propiedad: "tamano_particula", tecnica: "filtracion", explicacion: "La filtración retiene los posos sólidos en el filtro poroso y deja pasar el café líquido.", svgType: "filtracion" }
+    ];
+
+    const CONC_DATA = [
+      { id: 1, titulo: "Suero fisiológico salino", enunciado: "Se disuelven 9 g de cloruro de sodio (NaCl) en 991 g de agua destilada. Calcula el porcentaje en masa (% m/m) de sal en la disolución.", mag: "pct_masa", formula: "f_pct_m", total: 1000, res: 0.9, unit: "%", explicacion: "m_disolución = 9 g + 991 g = 1000 g. % masa = (9 / 1000) · 100 = 0,9 %." },
+      { id: 2, titulo: "Refresco azucarado", enunciado: "Una lata de refresco de 330 g contiene 36,3 g de azúcar disuelto. ¿Cuál es el porcentaje en masa de azúcar?", mag: "pct_masa", formula: "f_pct_m", total: 330, res: 11, unit: "%", explicacion: "El enunciado ya da la masa total de disolución (330 g). % masa = (36,3 / 330) · 100 = 11 %." },
+      { id: 3, titulo: "Disolución hidroalcohólica desinfectante", enunciado: "Mezclamos 140 mL de alcohol puro con 60 mL de agua destilada (suponiendo volúmenes aditivos). Calcula el porcentaje en volumen (% V/V) de alcohol.", mag: "pct_vol", formula: "f_pct_v", total: 200, res: 70, unit: "%", explicacion: "V_disolución = 140 mL + 60 mL = 200 mL. % volumen = (140 / 200) · 100 = 70 %." },
+      { id: 4, titulo: "Preparación de disolución de azúcar", enunciado: "¿Cuántos gramos de azúcar necesitamos pesar para preparar 250 g de una disolución acuosa al 12 % en masa?", mag: "masa_soluto", formula: "f_m_sol", total: 250, res: 30, unit: "g", explicacion: "m_soluto = (12 · 250) / 100 = 30 g de azúcar (y 220 g de agua)." },
+      { id: 5, titulo: "Vinagre comercial (ácido acético)", enunciado: "Una botella de 500 mL de vinagre indica en su etiqueta una concentración del 6 % en volumen de ácido acético. ¿Qué volumen de ácido acético puro contiene?", mag: "vol_soluto", formula: "f_v_sol", total: 500, res: 30, unit: "mL", explicacion: "V_soluto = (6 · 500) / 100 = 30 mL de ácido acético." },
+      { id: 6, titulo: "Agua de mar", enunciado: "En 400 g de agua de mar hay disueltos 14 g de sales minerales. Calcula el porcentaje en masa de sales.", mag: "pct_masa", formula: "f_pct_m", total: 400, res: 3.5, unit: "%", explicacion: "% masa = (14 / 400) · 100 = 3,5 %." },
+      { id: 7, titulo: "Disolución de sulfato de cobre(II)", enunciado: "Disolvemos 15 g de sulfato de cobre(II) en 135 g de agua. Halla el porcentaje en masa de la disolución resultante.", mag: "pct_masa", formula: "f_pct_m", total: 150, res: 10, unit: "%", explicacion: "m_disolución = 15 + 135 = 150 g. % masa = (15 / 150) · 100 = 10 %." },
+      { id: 8, titulo: "Aleación de bronce (disolución sólida)", enunciado: "Una pieza de bronce de 600 g contiene 72 g de estaño y el resto de cobre. Calcula el porcentaje en masa de estaño en la aleación.", mag: "pct_masa", formula: "f_pct_m", total: 600, res: 12, unit: "%", explicacion: "% masa = (72 / 600) · 100 = 12 % de estaño." },
+      { id: 9, titulo: "Zumo de frutas concentrado", enunciado: "Preparamos una bebida mezclando 45 mL de zumo puro de limón con 255 mL de agua. ¿Cuál es el porcentaje en volumen de zumo?", mag: "pct_vol", formula: "f_pct_v", total: 300, res: 15, unit: "%", explicacion: "V_disolución = 45 + 255 = 300 mL. % volumen = (45 / 300) · 100 = 15 %." },
+      { id: 10, titulo: "Disolución de bicarbonato sódico", enunciado: "Queremos preparar 400 g de una disolución de bicarbonato sódico al 4 % en masa. ¿Cuántos gramos de bicarbonato debemos disolver?", mag: "masa_soluto", formula: "f_m_sol", total: 400, res: 16, unit: "g", explicacion: "m_soluto = (4 · 400) / 100 = 16 g de bicarbonato." },
+      { id: 11, titulo: "Agua oxigenada de farmacia", enunciado: "Un frasco contiene 250 mL de agua oxigenada con una riqueza del 3 % en volumen de peróxido de hidrógeno. Calcula el volumen de soluto puro.", mag: "vol_soluto", formula: "f_v_sol", total: 250, res: 7.5, unit: "mL", explicacion: "V_soluto = (3 · 250) / 100 = 7,5 mL." },
+      { id: 12, titulo: "Cálculo de masa total de disolución", enunciado: "Disponemos de 18 g de nitrato de potasio y queremos preparar con ellos una disolución al 6 % en masa. ¿Qué masa total de disolución obtendremos?", mag: "masa_disolucion", formula: "f_m_dis", total: 300, res: 300, unit: "g", explicacion: "m_disolución = (18 · 100) / 6 = 300 g de disolución total." },
+      { id: 13, titulo: "Aire limpio (disolución gaseosa)", enunciado: "En una habitación hay 500 L de aire seco cuya composición en oxígeno es del 21 % en volumen. ¿Cuántos litros de oxígeno contiene la habitación?", mag: "vol_soluto", formula: "f_v_sol", total: 500, res: 105, unit: "L", explicacion: "V_oxígeno = (21 · 500) / 100 = 105 L de oxígeno." }
+    ];
+
+    /* =========================================================================
+       ESTADO POR ALUMNO EN LOCALSTORAGE
+       ========================================================================= */
+    const ACTIVE_USER_KEY = "fyq_2eso_active_user_v3";
+
+    function crearEstadoVacio(name = "", group = "2.º ESO A", route = "Ruta completa (26 actividades)") {
+      return {
+        name,
+        group,
+        route,
+        mezclasSolved: {},
+        concSolved: {},
+        currentMezclaIdx: 0,
+        currentConcIdx: 0
+      };
+    }
+
+    function getStudentStorageKey(name, group) {
+      const n = (name || "sin_identificar")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "_");
+      const g = (group || "sin_grupo")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "_");
+      return `fyq_2eso_lab_v3__${g}__${n}`;
+    }
+
+    let appState = crearEstadoVacio();
+
+    function loadStateForStudent(name, group, fallbackRoute = "Ruta completa (26 actividades)") {
+      const key = getStudentStorageKey(name, group);
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...crearEstadoVacio(name, group, fallbackRoute),
+            ...parsed,
+            name: name,
+            group: group
+          };
+          return;
+        }
+      } catch (e) {
+        console.warn("No se pudo leer el progreso del alumno:", e);
+      }
+      appState = crearEstadoVacio(name, group, fallbackRoute);
+    }
+
+    function loadInitialState() {
+      try {
+        const activeRaw = localStorage.getItem(ACTIVE_USER_KEY);
+        if (activeRaw) {
+          const activeUser = JSON.parse(activeRaw);
+          if (activeUser && activeUser.name) {
+            loadStateForStudent(activeUser.name, activeUser.group || "2.º ESO A", activeUser.route);
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn("No se pudo cargar el usuario activo:", e);
+      }
+      appState = crearEstadoVacio();
+    }
+
+    function saveState() {
+      if (!appState.name) {
+        updateAllUI();
+        return;
+      }
+      const key = getStudentStorageKey(appState.name, appState.group);
+      try {
+        localStorage.setItem(key, JSON.stringify(appState));
+        localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify({
+          name: appState.name,
+          group: appState.group,
+          route: appState.route
+        }));
+      } catch (e) {
+        console.warn("No se pudo guardar en localStorage:", e);
+      }
+      updateAllUI();
+    }
+
+    /* =========================================================================
+       GESTIÓN DE PERFIL (CAMBIAR DATOS / NUEVO ALUMNO) Y NAVEGACIÓN
+       ========================================================================= */
+    function openProfileModal(isNewStudent = false) {
+      if (isNewStudent) {
+        document.getElementById("inputStudentName").value = "";
+        document.getElementById("inputStudentGroup").value = appState.group || "2.º ESO A";
+        document.getElementById("inputStudentRoute").value = appState.route || "Ruta completa (26 actividades)";
+      } else {
+        document.getElementById("inputStudentName").value = appState.name || "";
+        document.getElementById("inputStudentGroup").value = appState.group || "2.º ESO A";
+        document.getElementById("inputStudentRoute").value = appState.route || "Ruta completa (26 actividades)";
+      }
+      document.getElementById("onboardingModal").classList.remove("hidden");
+      document.getElementById("inputStudentName").focus();
+    }
+
+    function saveStudentProfile() {
+      const nameInput = document.getElementById("inputStudentName").value.trim();
+      const groupInput = document.getElementById("inputStudentGroup").value;
+      const routeInput = document.getElementById("inputStudentRoute").value;
+
+      if (!nameInput) {
+        alert("Por favor, escribe tu nombre y apellidos antes de empezar.");
+        return;
+      }
+
+      // Guarda el estado previo si había otro alumno identificado
+      if (appState.name && (appState.name !== nameInput || appState.group !== groupInput)) {
+        const prevKey = getStudentStorageKey(appState.name, appState.group);
+        try {
+          localStorage.setItem(prevKey, JSON.stringify(appState));
+        } catch (e) {}
+      }
+
+      // Carga el progreso propio de este alumno o crea uno limpio si es nuevo
+      loadStateForStudent(nameInput, groupInput, routeInput);
+      appState.route = routeInput;
+
+      document.getElementById("onboardingModal").classList.add("hidden");
+      saveState();
+
+      // Refresca los ejercicios y feedback visual para el alumno activo
+      loadMezclaCase(appState.currentMezclaIdx || 0);
+      loadConcCase(appState.currentConcIdx || 0);
+      renderResultsPanel();
+    }
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+      if (tabId === "tab-resultados") {
+        renderResultsPanel();
+      }
+    }
+
+    /* =========================================================================
+       DIAGRAMAS SVG PARA MEZCLAS
+       ========================================================================= */
+    function getMezclaSvg(type) {
+      const svgs = {
+        filtracion: `<svg viewBox="0 0 360 210"><rect x="10" y="10" width="340" height="190" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="180" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Montaje de Filtración por Gravedad</text><line x1="95" y1="42" x2="95" y2="185" stroke="#334155" stroke-width="4"/><rect x="75" y="182" width="55" height="8" fill="#334155"/><line x1="95" y1="88" x2="152" y2="88" stroke="#475569" stroke-width="3"/><polygon points="145,60 215,60 185,112 185,135 175,135 175,112" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><polygon points="150,63 210,63 180,108" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="265" y="75" font-size="11" fill="#92400e">Papel de filtro</text><text x="265" y="90" font-size="10" fill="#475569">(retiene el sólido)</text><rect x="150" y="140" width="60" height="48" rx="4" fill="#ffffff" stroke="#334155" stroke-width="2"/><rect x="152" y="162" width="56" height="24" fill="#38bdf8" fill-opacity="0.45"/><circle cx="180" cy="146" r="2.5" fill="#0284c7"/><text x="265" y="172" font-size="11" fill="#0369a1">Filtrado (líquido)</text></svg>`,
+        decantacion: `<svg viewBox="0 0 360 210"><rect x="10" y="10" width="340" height="190" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="180" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Embudo de Decantación</text><path d="M150,45 L210,45 L195,105 L184,122 L184,145 L176,145 L176,122 L165,105 Z" fill="#ffffff" stroke="#334155" stroke-width="2"/><path d="M154,58 L206,58 L201,80 L159,80 Z" fill="#facc15" fill-opacity="0.65"/><path d="M159,80 L201,80 L194,104 L180,120 L166,104 Z" fill="#38bdf8" fill-opacity="0.55"/><rect x="171" y="130" width="18" height="5" fill="#dc2626"/><text x="265" y="72" font-size="11" fill="#854d0e">Fase menos densa</text><text x="265" y="98" font-size="11" fill="#0369a1">Fase más densa</text><rect x="155" y="152" width="50" height="36" rx="4" fill="#ffffff" stroke="#334155" stroke-width="2"/></svg>`,
+        imantacion: `<svg viewBox="0 0 360 210"><rect x="10" y="10" width="340" height="190" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="180" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Separación Magnética (Imantación)</text><path d="M145,50 L145,95 A35,35 0 0,0 215,95 L215,50 L198,50 L198,95 A18,18 0 0,1 162,95 L162,50 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><rect x="145" y="50" width="17" height="18" fill="#2563eb"/><rect x="198" y="50" width="17" height="18" fill="#2563eb"/><circle cx="153" cy="134" r="3" fill="#334155"/><circle cx="206" cy="133" r="3" fill="#334155"/><circle cx="162" cy="142" r="2.5" fill="#334155"/><circle cx="198" cy="141" r="2.5" fill="#334155"/><ellipse cx="180" cy="172" rx="85" ry="14" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/><text x="180" y="198" text-anchor="middle" font-size="11" fill="#475569">Componente no magnético permanece en el recipiente</text></svg>`,
+        cristalizacion: `<svg viewBox="0 0 360 210"><rect x="10" y="10" width="340" height="190" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="180" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Evaporación / Cristalización</text><path d="M100,115 L100,162 L260,162 L260,115" fill="none" stroke="#334155" stroke-width="3"/><rect x="102" y="138" width="156" height="22" fill="#38bdf8" fill-opacity="0.35"/><rect x="130" y="152" width="10" height="10" fill="#ffffff" stroke="#0284c7"/><rect x="165" y="150" width="12" height="12" fill="#ffffff" stroke="#0284c7"/><rect x="205" y="152" width="10" height="10" fill="#ffffff" stroke="#0284c7"/><path d="M140,125 Q135,105 140,85" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/><path d="M180,125 Q175,105 180,85" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/><path d="M220,125 Q215,105 220,85" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/><text x="180" y="72" text-anchor="middle" font-size="11" fill="#0369a1">El disolvente se evapora y el soluto cristaliza</text></svg>`,
+        destilacion: `<svg viewBox="0 0 360 210"><rect x="10" y="10" width="340" height="190" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="180" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Montaje de Destilación Simple</text><circle cx="95" cy="135" r="32" fill="#e0f2fe" stroke="#334155" stroke-width="2"/><rect x="89" y="75" width="12" height="30" fill="#ffffff" stroke="#334155" stroke-width="2"/><line x1="95" y1="45" x2="95" y2="95" stroke="#dc2626" stroke-width="2.5"/><line x1="101" y1="82" x2="245" y2="132" stroke="#334155" stroke-width="3"/><rect x="130" y="88" width="90" height="18" transform="rotate(19 130 88)" fill="#bae6fd" fill-opacity="0.6" stroke="#0284c7"/><polygon points="255,135 270,135 285,178 240,178" fill="#e0f2fe" stroke="#334155" stroke-width="2"/><text x="95" y="185" text-anchor="middle" font-size="10" fill="#475569">Matraz + calor</text><text x="180" y="78" text-anchor="middle" font-size="10" fill="#0369a1">Refrigerante</text><text x="265" y="193" text-anchor="middle" font-size="10" fill="#475569">Destilado</text></svg>`,
+        tamizado: `<svg viewBox="0 0 360 210"><rect x="10" y="10" width="340" height="190" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="180" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Tamizado de Sólidos</text><rect x="105" y="70" width="150" height="35" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/><line x1="105" y1="105" x2="255" y2="105" stroke="#0f172a" stroke-width="3" stroke-dasharray="6,4"/><circle cx="145" cy="92" r="9" fill="#94a3b8"/><circle cx="185" cy="90" r="10" fill="#94a3b8"/><circle cx="215" cy="93" r="8" fill="#94a3b8"/><circle cx="150" cy="135" r="2.5" fill="#ca8a04"/><circle cx="175" cy="148" r="2.5" fill="#ca8a04"/><circle cx="205" cy="140" r="2.5" fill="#ca8a04"/><text x="180" y="178" text-anchor="middle" font-size="11" fill="#475569">La malla retiene las partículas gruesas y deja pasar las finas</text></svg>`,
+        sublimacion: `<svg viewBox="0 0 360 210"><rect x="10" y="10" width="340" height="190" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="180" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Sublimación y Sublimación Regresiva</text><path d="M120,145 Q180,175 240,145 Z" fill="#fef3c7" stroke="#334155" stroke-width="2"/><polygon points="125,142 235,142 185,62 175,62" fill="#f3e8ff" fill-opacity="0.6" stroke="#7e22ce" stroke-width="2"/><text x="180" y="118" text-anchor="middle" font-size="11" fill="#6b21a8">Vapor que solidifica en paredes frías</text><text x="180" y="185" text-anchor="middle" font-size="11" fill="#475569">Calentamiento suave en cápsula</text></svg>`,
+        cromatografia: `<svg viewBox="0 0 360 210"><rect x="10" y="10" width="340" height="190" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="180" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Cromatografía en Papel</text><rect x="135" y="45" width="90" height="140" rx="4" fill="#ffffff" stroke="#334155" stroke-width="2"/><rect x="137" y="155" width="86" height="28" fill="#bae6fd" fill-opacity="0.6"/><rect x="165" y="52" width="30" height="115" fill="#f8fafc" stroke="#94a3b8"/><circle cx="180" cy="130" r="5" fill="#2563eb"/><circle cx="180" cy="105" r="5" fill="#eab308"/><circle cx="180" cy="78" r="5" fill="#dc2626"/><text x="278" y="108" font-size="10" fill="#475569">Separación por</text><text x="278" y="122" font-size="10" fill="#475569">capilaridad</text></svg>`,
+        centrifugacion: `<svg viewBox="0 0 360 210"><rect x="10" y="10" width="340" height="190" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="180" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Centrifugación a Alta Velocidad</text><line x1="180" y1="50" x2="180" y2="165" stroke="#334155" stroke-width="4"/><rect x="115" y="75" width="16" height="55" rx="6" transform="rotate(28 115 75)" fill="#fecaca" stroke="#dc2626" stroke-width="2"/><rect x="230" y="82" width="16" height="55" rx="6" transform="rotate(-28 230 82)" fill="#fecaca" stroke="#dc2626" stroke-width="2"/><text x="180" y="185" text-anchor="middle" font-size="11" fill="#475569">La fase más densa sedimenta en el fondo del tubo</text></svg>`
+      };
+      return svgs[type] || svgs.filtracion;
+    }
+
+    /* =========================================================================
+       LÓGICA BLOQUE 1: SEPARACIÓN DE MEZCLAS
+       ========================================================================= */
+    function renderMezclasSelector() {
+      const container = document.getElementById("mezclasSelector");
+      container.innerHTML = "";
+      MEZCLAS_DATA.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "case-chip";
+        if (idx === appState.currentMezclaIdx) btn.classList.add("active");
+        if (appState.mezclasSolved[item.id]) btn.classList.add("solved");
+        btn.textContent = item.id;
+        btn.onclick = () => loadMezclaCase(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function loadMezclaCase(idx) {
+      appState.currentMezclaIdx = idx;
+      const item = MEZCLAS_DATA[idx];
+      document.getElementById("mezclaCaseTag").textContent = `Caso ${item.id} de ${MEZCLAS_DATA.length}`;
+      document.getElementById("mezclaTitle").textContent = item.titulo;
+      document.getElementById("mezclaDesc").textContent = item.desc;
+      document.getElementById("mezclaSvgContainer").innerHTML = getMezclaSvg(item.svgType);
+
+      const saved = appState.mezclasSolved[item.id];
+      document.getElementById("selTipoMezcla").value = saved ? item.tipo : "";
+      document.getElementById("selPropiedad").value = saved ? item.propiedad : "";
+      document.getElementById("selTecnica").value = saved ? item.tecnica : "";
+
+      const fb = document.getElementById("mezclaFeedback");
+      if (saved) {
+        fb.className = "feedback-box ok show";
+        fb.innerHTML = `<strong>¡Caso superado!</strong> ${item.explicacion}`;
+      } else {
+        fb.className = "feedback-box";
+        fb.innerHTML = "";
+      }
+      renderMezclasSelector();
+    }
+
+    function checkMezcla() {
+      const item = MEZCLAS_DATA[appState.currentMezclaIdx];
+      const t = document.getElementById("selTipoMezcla").value;
+      const p = document.getElementById("selPropiedad").value;
+      const tec = document.getElementById("selTecnica").value;
+      const fb = document.getElementById("mezclaFeedback");
+
+      if (!t || !p || !tec) {
+        fb.className = "feedback-box err show";
+        fb.innerHTML = "<strong>Faltan campos:</strong> Completa los tres desplegables antes de comprobar.";
+        return;
+      }
+
+      const okT = (t === item.tipo);
+      const okP = (p === item.propiedad);
+      const okTec = (tec === item.tecnica);
+
+      if (okT && okP && okTec) {
+        appState.mezclasSolved[item.id] = true;
+        saveState();
+        fb.className = "feedback-box ok show";
+        fb.innerHTML = `<strong>¡Correcto!</strong> ${item.explicacion}`;
+        renderMezclasSelector();
+      } else {
+        let hints = [];
+        if (!okT) hints.push("revisa la clasificación de la mezcla (¿se distinguen fases o es una disolución?)");
+        if (!okP) hints.push("revisa la propiedad física que diferencia a los componentes");
+        if (!okTec) hints.push("revisa el montaje o técnica de separación");
+        fb.className = "feedback-box err show";
+        fb.innerHTML = `<strong>Revisa tu protocolo:</strong> ${hints.join("; ")}.`;
+      }
+    }
+
+    function nextMezcla() {
+      const nextIdx = (appState.currentMezclaIdx + 1) % MEZCLAS_DATA.length;
+      loadMezclaCase(nextIdx);
+    }
+
+    /* =========================================================================
+       LÓGICA BLOQUE 2: SIMULADOR Y CUADERNO DE CONCENTRACIÓN
+       ========================================================================= */
+    function updateSimulator() {
+      const sol = parseFloat(document.getElementById("simSoluto").value);
+      const dis = parseFloat(document.getElementById("simDisolvente").value);
+      const total = sol + dis;
+      const pct = (sol / total) * 100;
+
+      document.getElementById("simSolutoVal").textContent = sol;
+      document.getElementById("simDisolventeVal").textContent = dis;
+      document.getElementById("simSummaryText").innerHTML =
+        `Masa total de disolución = <strong>${total} g</strong> · Concentración = <strong>${pct.toFixed(2).replace('.', ',')} % en masa</strong> (${pct.toFixed(2).replace('.', ',')} g de soluto por cada 100 g de disolución).`;
+
+      const opacity = Math.min(0.88, 0.15 + (pct / 65));
+      const rect = document.getElementById("simLiquidRect");
+      rect.setAttribute("fill-opacity", opacity.toFixed(2));
+      document.getElementById("simSvgLabel").textContent = `${pct.toFixed(1).replace('.', ',')} %`;
+    }
+
+    function renderConcSelector() {
+      const container = document.getElementById("concSelector");
+      container.innerHTML = "";
+      CONC_DATA.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "case-chip";
+        if (idx === appState.currentConcIdx) btn.classList.add("active");
+        if (appState.concSolved[item.id]) btn.classList.add("solved");
+        btn.textContent = item.id;
+        btn.onclick = () => loadConcCase(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function loadConcCase(idx) {
+      appState.currentConcIdx = idx;
+      const item = CONC_DATA[idx];
+      document.getElementById("concCaseTag").textContent = `Problema ${item.id} de ${CONC_DATA.length}`;
+      document.getElementById("concTitle").textContent = item.titulo;
+      document.getElementById("concEnunciado").textContent = item.enunciado;
+
+      const saved = appState.concSolved[item.id];
+      document.getElementById("step1Magnitude").value = saved ? item.mag : "";
+      document.getElementById("step2Formula").value = saved ? item.formula : "";
+      document.getElementById("step3Total").value = saved ? String(item.total).replace('.', ',') : "";
+      document.getElementById("step4Result").value = saved ? String(item.res).replace('.', ',') : "";
+      document.getElementById("step4Unit").value = saved ? item.unit : "%";
+
+      const fb = document.getElementById("concFeedback");
+      if (saved) {
+        fb.className = "feedback-box ok show";
+        fb.innerHTML = `<strong>¡Problema resuelto!</strong> ${item.explicacion}`;
+      } else {
+        fb.className = "feedback-box";
+        fb.innerHTML = "";
+      }
+      renderConcSelector();
+    }
+
+    function parseNum(str) {
+      if (!str) return NaN;
+      return parseFloat(str.trim().replace(',', '.'));
+    }
+
+    function checkConc() {
+      const item = CONC_DATA[appState.currentConcIdx];
+      const mag = document.getElementById("step1Magnitude").value;
+      const form = document.getElementById("step2Formula").value;
+      const totVal = parseNum(document.getElementById("step3Total").value);
+      const resVal = parseNum(document.getElementById("step4Result").value);
+      const unitVal = document.getElementById("step4Unit").value;
+      const fb = document.getElementById("concFeedback");
+
+      if (!mag || !form || isNaN(totVal) || isNaN(resVal)) {
+        fb.className = "feedback-box err show";
+        fb.innerHTML = "<strong>Completa los 4 pasos:</strong> Rellena la magnitud, la fórmula, la disolución total y el resultado numérico.";
+        return;
+      }
+
+      const okMag = (mag === item.mag);
+      const okForm = (form === item.formula);
+      const okTot = Math.abs(totVal - item.total) <= 0.5;
+      const okRes = Math.abs(resVal - item.res) <= 0.15;
+      const okUnit = (unitVal === item.unit);
+
+      if (okMag && okForm && okTot && okRes && okUnit) {
+        appState.concSolved[item.id] = true;
+        saveState();
+        fb.className = "feedback-box ok show";
+        fb.innerHTML = `<strong>¡Excelente cálculo!</strong> ${item.explicacion}`;
+        renderConcSelector();
+      } else {
+        let msgs = [];
+        if (!okMag) msgs.push("Paso 1: revisa qué magnitud pide el problema");
+        if (!okForm) msgs.push("Paso 2: revisa la fórmula seleccionada");
+        if (!okTot) msgs.push("Paso 3: revisa la masa o volumen total de disolución (soluto + disolvente)");
+        if (!okRes) msgs.push("Paso 4: revisa la operación numérica final");
+        if (!okUnit) msgs.push("Paso 4: comprueba la unidad de medida");
+        fb.className = "feedback-box err show";
+        fb.innerHTML = `<strong>Hay algún paso por corregir:</strong> ${msgs.join(" · ")}.`;
+      }
+    }
+
+    function nextConc() {
+      const nextIdx = (appState.currentConcIdx + 1) % CONC_DATA.length;
+      loadConcCase(nextIdx);
+    }
+
+    /* =========================================================================
+       CÁLCULO DE CALIFICACIÓN, CRITERIOS LOMLOE Y EXPORTACIÓN A PDF
+       ========================================================================= */
+    function computeMetrics() {
+      const mCount = Object.keys(appState.mezclasSolved).filter(k => appState.mezclasSolved[k]).length;
+      const cCount = Object.keys(appState.concSolved).filter(k => appState.concSolved[k]).length;
+
+      const isEssential = appState.route && appState.route.includes("esencial");
+      const maxPerBlock = isEssential ? 8 : 13;
+
+      const mRatio = Math.min(1, mCount / maxPerBlock);
+      const cRatio = Math.min(1, cCount / maxPerBlock);
+      const finalGrade = ((mRatio * 5) + (cRatio * 5));
+
+      const c11 = Math.round(mRatio * 100);
+      const c22 = Math.round(mRatio * 100);
+      const c12 = Math.round(cRatio * 100);
+      const c23 = Math.round(cRatio * 100);
+      const c32 = Math.round(((mRatio + cRatio) / 2) * 100);
+
+      const seedStr = `${appState.name}|${appState.group}|${mCount}|${cCount}|FYQ2ESO`;
+      let hash = 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+        hash |= 0;
+      }
+      const codeNum = String(Math.abs(hash) % 9000 + 1000);
+
+      return {
+        mCount,
+        cCount,
+        maxPerBlock,
+        finalGrade,
+        c11, c12, c22, c23, c32,
+        code: `FYQ-${codeNum}`
+      };
+    }
+
+    function updateAllUI() {
+      const metrics = computeMetrics();
+      const studentDisplay = appState.name
+        ? `${appState.name} (${appState.group})`
+        : "Alumno/a: Sin identificar";
+
+      document.getElementById("headerStudentInfo").textContent = studentDisplay;
+      document.getElementById("badgeMezclas").textContent = `${metrics.mCount}/13`;
+      document.getElementById("badgeConc").textContent = `${metrics.cCount}/13`;
+      document.getElementById("mezclasScorePill").textContent = `Aciertos: ${metrics.mCount} / 13`;
+      document.getElementById("concScorePill").textContent = `Resueltos: ${metrics.cCount} / 13`;
+
+      renderResultsPanel();
+    }
+
+    function renderResultsPanel() {
+      const m = computeMetrics();
+      const studentLabel = appState.name ? `${appState.name} · ${appState.group}` : "Sin identificar (pulsa «Cambiar datos» arriba)";
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("es-ES") + " · " + now.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+
+      document.getElementById("resHeroStudent").textContent = studentLabel;
+      document.getElementById("resBigGrade").textContent = `${m.finalGrade.toFixed(2).replace('.', ',')} / 10`;
+      document.getElementById("resBreakdownLine").textContent =
+        `Bloque 1 (Separación de Mezclas): ${m.mCount}/${m.maxPerBlock} · Bloque 2 (Concentraciones): ${m.cCount}/${m.maxPerBlock}`;
+      document.getElementById("resVerificationCode").textContent = `Código de verificación: ${m.code}`;
+
+      document.getElementById("tblStudent").textContent = studentLabel;
+      document.getElementById("tblRoute").textContent = appState.route;
+      document.getElementById("tblTimestamp").textContent = dateStr;
+
+      const solvedMezclasIds = Object.keys(appState.mezclasSolved).filter(k => appState.mezclasSolved[k]).join(", ") || "Ninguno todavía";
+      const solvedConcIds = Object.keys(appState.concSolved).filter(k => appState.concSolved[k]).join(", ") || "Ninguno todavía";
+
+      document.getElementById("tblMezclasDetail").textContent = `${m.mCount} de 13 casos completados (Casos: ${solvedMezclasIds})`;
+      document.getElementById("tblConcDetail").textContent = `${m.cCount} de 13 problemas resueltos (Problemas: ${solvedConcIds})`;
+
+      document.getElementById("crit11Val").textContent = `${m.c11} %`;
+      document.getElementById("crit12Val").textContent = `${m.c12} %`;
+      document.getElementById("crit22Val").textContent = `${m.c22} %`;
+      document.getElementById("crit23Val").textContent = `${m.c23} %`;
+      document.getElementById("crit32Val").textContent = `${m.c32} %`;
+    }
+
+    function downloadResultsPdf() {
+      if (!appState.name) {
+        alert("Antes de descargar el PDF, introduce tu nombre y grupo.");
+        openProfileModal(false);
+        return;
+      }
+      renderResultsPanel();
+      const prevTitle = document.title;
+      const safeName = appState.name.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ_-]+/g, "_");
+      document.title = `Resultados_FyQ_2ESO_${safeName}`;
+      window.print();
+      setTimeout(() => {
+        document.title = prevTitle;
+      }, 1000);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadInitialState();
+      if (appState.name) {
+        document.getElementById("onboardingModal").classList.add("hidden");
+      }
+      updateSimulator();
+      loadMezclaCase(appState.currentMezclaIdx || 0);
+      loadConcCase(appState.currentConcIdx || 0);
+      updateAllUI();
+    });
+  </script>
+</body>
+</html>
